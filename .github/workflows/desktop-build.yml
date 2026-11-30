@@ -35,6 +35,16 @@ jobs:
       - name: Upload standalone executable
         uses: actions/upload-artifact@v4
         with:
-          name: M-Alloy-CAL-Windows-x64
+          name: M-Alloy-CAL-Portable-Windows-x64
           path: dist/M-Alloy-CAL.exe
+          if-no-files-found: error
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+      - name: Build Windows installer
+        run: '& "$env:ProgramFiles(x86)\\Inno Setup 6\\ISCC.exe" packaging/windows_installer.iss'
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: M-Alloy-CAL-Installer-Windows-x64
+          path: installer-output/*.exe
           if-no-files-found: error
