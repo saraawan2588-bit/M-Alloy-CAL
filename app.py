@@ -257,9 +257,9 @@ with calculator_tab:
     with left:
         batch_g = st.number_input(
             "Required finished batch (g)", min_value=1.0, value=100000.0,
-            step=5.0, format="%.2f",
+            step=100.0, format="%.1f",
         )
-        st.metric("Target batch", f"{batch_g:,.2f} g")
+        st.metric("Target batch", f"{batch_g:,.1f} g")
     with right:
         st.caption("Target values start at the midpoint of the registered range. Adjust to your approved melt target.")
         grade_target = {}
@@ -434,16 +434,16 @@ with calculator_tab:
                 st.dataframe(charge_rows, use_container_width=True, hide_index=True)
                 result_cols = st.columns(min(4, len(result["master_alloys"]) + 1))
                 with result_cols[0]:
-                    st.metric("Base metal / returns", f'{result["base_metal_g"]:,.2f} g')
+                    st.metric("Base metal / returns", f'{result["base_metal_g"]:,.1f} g')
                 for idx, item in enumerate(result["master_alloys"], start=1):
                     with result_cols[idx % len(result_cols)]:
-                        st.metric(item["name"], f'{item["g"]:,.2f} g')
+                        st.metric(item["name"], f'{item["g"]:,.1f} g')
                 if calculation_basis == "Ideal theoretical":
-                    st.metric("Final batch mass", f'{result["batch_g"]:,.2f} g')
+                    st.metric("Final batch mass", f'{result["batch_g"]:,.1f} g')
                 else:
                     actual_cols = st.columns(3)
-                    actual_cols[0].metric("Required recovered metal", f'{result["final_metal_g"]:,.2f} g')
-                    actual_cols[1].metric("Total gross charge", f'{result["total_charge_g"]:,.2f} g')
+                    actual_cols[0].metric("Required recovered metal", f'{result["final_metal_g"]:,.1f} g')
+                    actual_cols[1].metric("Total gross charge", f'{result["total_charge_g"]:,.1f} g')
                     actual_cols[2].metric("Measured metal yield", f'{result["metal_yield_pct"]:.2f} %')
                     st.caption("The base metal and master-alloy charge masses above sum to gross charge mass. The requested final batch is the recovered metal mass after the measured overall yield is applied.")
 
@@ -615,10 +615,10 @@ with audit_tab:
         expected_charge = audit_result.get("total_charge_g", audit_batch)
         mass_error = audit_total - expected_charge
         metrics = st.columns(4)
-        metrics[0].metric("Required final metal", f"{audit_batch:,.6f} g")
-        metrics[1].metric("Expected gross charge", f"{expected_charge:,.6f} g")
-        metrics[2].metric("Reconstructed charge", f"{audit_total:,.6f} g")
-        metrics[3].metric("Mass difference", f"{mass_error:+.8f} g")
+        metrics[0].metric("Required final metal", f"{audit_batch:,.3f} g")
+        metrics[1].metric("Expected gross charge", f"{expected_charge:,.3f} g")
+        metrics[2].metric("Reconstructed charge", f"{audit_total:,.3f} g")
+        metrics[3].metric("Mass difference", f"{mass_error:+.4f} g")
 
         audit_rows = []
         for element in saved["elements"]:
