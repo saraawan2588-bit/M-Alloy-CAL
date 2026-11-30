@@ -53,6 +53,15 @@ def load_alloy_database() -> dict[str, Any]:
     return data
 
 
+def load_wrought_alloy_database() -> dict[str, Any]:
+    path = resource_path("data/aluminium_wrought_alloys.json")
+    with path.open("r", encoding="utf-8") as stream:
+        data = json.load(stream)
+    if not isinstance(data.get("alloys"), list):
+        raise ValueError("The bundled wrought aluminium database has no valid 'alloys' list.")
+    return data
+
+
 def number_from_cell(table: QTableWidget, row: int, column: int, label: str) -> float:
     item = table.item(row, column)
     raw = item.text().strip() if item else ""
@@ -565,6 +574,7 @@ class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
         self.database = load_alloy_database()
+        self.wrought_database = load_wrought_alloy_database()
         self.setWindowTitle(f"{APP_NAME} {APP_VERSION} — Alloy Foundry Edition")
         self.setWindowIcon(QIcon(str(resource_path("assets/m-alloy-cal.ico"))))
         self.resize(1320, 940)
@@ -716,53 +726,83 @@ class MainWindow(QMainWindow):
         return page
 
     def _database_page(self) -> QWidget:
-        page, layout = self._page(
-            "Alloy reference database",
-            "Local starter records and their source/verification status. These are reference limits, not an approval to manufacture."
-        )
-        table = QTableWidget(len(self.database["alloys"]), 5)
-        table.setHorizontalHeaderLabels(["Designation", "Family", "Series", "Product form", "Chemistry source status"])
-        for row, alloy in enumerate(self.database["alloys"]):
-            values = [
-                alloy.get("designation", ""), alloy.get("family", ""), alloy.get("series", ""),
-                alloy.get("product_form", ""), alloy.get("chemistry_status", ""),
-            ]
-            for col, value in enumerate(values):
-                table.setItem(row, col, QTableWidgetItem(str(value)))
+        page, layout = self._page("Aluminium alloy database", "Separate reference libraries for cast and wrought aluminium alloys, with indicative relative material-cost categories.")
+        controls = QHBoxLayout()
+        form_filter = QComboBox()
+        form_filter.addItems(["Cast aluminium alloys", "Wrought aluminium alloys"])
+        cost_filter = QComboBox()
+        cost_filter.addItems(["All cost tiers", "Economy", "Standard", "Premium"])
+        controls.addWidget(QLabel("Alloy form"))
+        controls.addWidget(form_filter, 2)
+        controls.addWidget(QLabel("Relative cost"))
+        controls.addWidget(cost_filter, 1)
+        layout.addLayout(controls)
+        summary = QLabel()
+        summary.setObjectName("muted")
+        layout.addWidget(summary)
+        table = QTableWidget(0, 6)
+        table.setHorizontalHeaderLabels(["Designation", "Family", "Series", "Form", "Relative cost", "Typical applications"])
         table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        table.setAlternatingRowColors(True)
         table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
         table.horizontalHeader().setStretchLastSection(True)
         layout.addWidget(table, 1)
-        source = QLabel(
-            "The Aluminum Association Pink Sheets are a registration/chemistry reference, not an ASTM product "
-            "standard. Confirm the current applicable ASTM/customer specification, full trace-element limits, "
-            "footnotes, casting route and product requirements independently."
-        )
-        source.setWordWrap(True)
-        source.setObjectName("warningText")
-        layout.addWidget(source)
-
-        links_title = QLabel("Official alloy and standards references")
-        links_title.setObjectName("panelTitle")
-        layout.addWidget(links_title)
-        for source_record in self.database.get("data_sources", []):
-            url = source_record.get("url", "")
-            if not url:
-                continue
-            publisher = source_record.get("publisher", "Reference")
-            document = source_record.get("document", source_record.get("source_id", "Open source"))
-            link = QLabel(
-                f'<a href="{url}">{publisher} — {document}</a><br>'
-                f'<span style="color:#334155">{url}</span>'
-            )
-            link.setOpenExternalLinks(True)
-            link.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
-            link.setWordWrap(True)
-            link.setObjectName("sourceLink")
-            layout.addWidget(link)
+        details = QLabel("Select an alloy row to view its composition range, temper examples and source status.")
+        details.setObjectName("warningText")
+        details.setWordWrap(True)
+        layout.addWidget(details)
+        source_title = QLabel("Official chemistry and reference sources")
+        source_title.setObjectName("panelTitle")
+        layout.addWidget(source_title)
+        source_links = QVBoxLayout()
+        layout.addLayout(source_links)
+        current_records: list[dict[str, Any]] = []
+        def refresh(*_args: Any) -> None:
+            nonlocal current_records
+            is_cast = form_filter.currentIndex() == 0
+            database = self.database if is_cast else self.wrought_database
+            current_records = database.get("alloys", [])
+            selected_cost = cost_filter.currentText()
+            if selected_cost != "All cost tiers":
+                current_records = [a for a in current_records if a.get("cost_tier", "Standard") == selected_cost]
+            table.setRowCount(len(current_records))
+            for row, alloy in enumerate(current_records):
+                values = [alloy.get("designation", ""), alloy.get("family", ""), alloy.get("series", ""), alloy.get("product_form", ""), alloy.get("cost_tier", "Standard"), alloy.get("typical_applications", alloy.get("notes", ""))]
+                for col, value in enumerate(values):
+                    table.setItem(row, col, QTableWidgetItem(str(value)))
+            summary.setText(str(len(current_records)) + " listed grades · " + database.get("database_title", "") + ". Cost tiers are qualitative, not live market prices.")
+            while source_links.count():
+                item = source_links.takeAt(0)
+                widget = item.widget()
+                if widget:
+                    widget.deleteLater()
+            for source_record in database.get("data_sources", []):
+                url = source_record.get("url", "")
+                if url:
+                    label = QLabel('<a href="' + url + '">' + source_record.get("publisher", "Reference") + " — " + source_record.get("document", source_record.get("source_id", "Open source")) + "</a>")
+                    label.setOpenExternalLinks(True)
+                    label.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+                    label.setWordWrap(True)
+                    label.setObjectName("sourceLink")
+                    source_links.addWidget(label)
+            details.setText("Select an alloy row to view its composition range, temper examples and source status.")
+        def show_details() -> None:
+            row = table.currentRow()
+            if row < 0 or row >= len(current_records):
+                return
+            alloy = current_records[row]
+            chemistry = ", ".join(element + ": " + str(limits.get("min", 0)) + "–" + str(limits.get("max", 0)) + "%" for element, limits in alloy.get("elements", {}).items())
+            details.setText(alloy.get("designation", "") + " · " + alloy.get("family", "") + "\nComposition (wt.%): " + (chemistry or "See official source") + "\nTemper examples: " + alloy.get("temper_examples", "Not specified") + "\nApplications: " + alloy.get("typical_applications", alloy.get("notes", "Not specified")) + "\nSource status: " + alloy.get("chemistry_status", "Screening limits; verify current specification."))
+        form_filter.currentIndexChanged.connect(refresh)
+        cost_filter.currentIndexChanged.connect(refresh)
+        table.itemSelectionChanged.connect(show_details)
+        refresh()
+        note = QLabel("Wrought and cast alloys are separate databases and are not interchangeable in the foundry charge calculator. Wrought-grade chemistry is reference-only in this release. Verify full chemistry, trace elements, temper, product form and current ASTM/EN/customer requirements before production. Relative cost tiers vary with form, temper, origin, quantity and local market.")
+        note.setWordWrap(True)
+        note.setObjectName("warningText")
+        layout.addWidget(note)
         return page
-
     def _method_page(self) -> QWidget:
         page, layout = self._page(
             "Calculation method, audit and limitations",
