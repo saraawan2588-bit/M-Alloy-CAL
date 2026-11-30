@@ -17,6 +17,7 @@ a = Analysis(
     binaries=[],
     datas=[
         (str(ROOT / "data" / "aluminium_cast_alloys.json"), "data"),
+        (str(ROOT / "data" / "aluminium_wrought_alloys.json"), "data"),
         (str(ROOT / "build-assets" / "m-alloy-cal.ico"), "assets"),
     ],
     hiddenimports=hiddenimports,
