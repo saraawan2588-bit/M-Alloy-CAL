@@ -2,6 +2,9 @@
 
 The desktop edition is developed on `desktop-conversion`. The Streamlit web
 entry point remains `app.py`; the desktop entry point is `desktop/main.py`.
+
+The browser edition is live at https://m-alloy-cal.streamlit.app/; the Windows
+installer is distributed through the latest GitHub Release.
 Both use the same root-level `calculator.py` engine and local alloy JSON database.
 
 ## Supported platform
@@ -60,7 +63,7 @@ a per-user Start Menu entry, optional desktop shortcut and standard uninstaller.
 - Multiple user-defined master-alloy/material assays.
 - Ideal theoretical and measured process-adjusted calculation modes.
 - Element-specific recovery inputs for actual mode.
-- Charge sheet, calculated final chemistry, and PDF audit report.
+- Charge sheet with gram-based masses, calculated final chemistry, and PDF audit report. Main charge values are rounded to 0.1 g; internal calculations retain full floating-point precision.
 - Offline local data and shared calculation engine.
 
 ## Project credit and contact
@@ -88,6 +91,5 @@ prediction model. This tool is an educational prototype and is not a certified
 production charge instruction. Have qualified metallurgical personnel validate
 the chemistry, source data, assays, process factors, and results before use.
 
-The GitHub Actions workflow builds the Windows executable and runs tests on a
-Windows runner. A clean-machine interactive GUI test and digital code signing
+The supplied PIEAS Materials Society monochrome logo is used as the application icon. The GitHub Actions workflow prepares the icon, builds the Windows executable and runs tests on a Windows runner. A clean-machine interactive GUI test and digital code signing
 remain release acceptance tasks.
