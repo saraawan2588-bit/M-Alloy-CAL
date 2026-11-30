@@ -16,3 +16,6 @@ venv/
 build/
 dist/
 installer-output/
+
+# Generated icon build asset
+build-assets/
