@@ -27,6 +27,7 @@ Source: "..\dist\M-Alloy-CAL.exe"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\M-Alloy-CAL"; Filename: "{app}\{#MyAppExeName}"
+Name: "{group}\Uninstall M-Alloy-CAL"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\M-Alloy-CAL"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Tasks]
