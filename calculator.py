@@ -1,10 +1,22 @@
 """Pure-Python ideal mass-balance calculator for master-alloy additions."""
 
+import math
 from itertools import combinations
 
 
 class CalculationError(ValueError):
     """Raised when the requested blend cannot be solved safely."""
+
+
+def _finite_number(value, label):
+    """Convert a numeric input and reject NaN/infinity before solving."""
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise CalculationError(f"{label} must be a finite numeric value.") from exc
+    if not math.isfinite(number):
+        raise CalculationError(f"{label} must be a finite numeric value.")
+    return number
 
 
 def _solve_linear_system(matrix, rhs, tolerance=1e-10):
@@ -39,10 +51,13 @@ def calculate_blend(batch_g, elements, target, base, master_alloys):
     mass. This supports selecting more master alloys than controlled elements.
     Compositions are wt.%; masses are g.
     """
+    batch_g = _finite_number(batch_g, "Batch weight")
     if batch_g <= 0:
         raise CalculationError("Batch weight must be greater than zero.")
     if not elements:
         raise CalculationError("At least one controlled element is required.")
+    if len(set(elements)) != len(elements):
+        raise CalculationError("Controlled elements must be unique.")
     if len(master_alloys) < len(elements):
         raise CalculationError(
             "Select at least as many master alloys as controlled elements. "
@@ -51,7 +66,7 @@ def calculate_blend(batch_g, elements, target, base, master_alloys):
 
     for label, composition in [("Target", target), ("Base metal", base)]:
         for element in elements:
-            value = float(composition.get(element, 0.0))
+            value = _finite_number(composition.get(element, 0.0), f"{label} {element}")
             if not 0 <= value <= 100:
                 raise CalculationError(f"{label} {element} must be between 0 and 100 wt.%.")
 
@@ -63,7 +78,7 @@ def calculate_blend(batch_g, elements, target, base, master_alloys):
 
     for item in master_alloys:
         for element in elements:
-            value = float(item["composition"].get(element, 0.0))
+            value = _finite_number(item["composition"].get(element, 0.0), "Master-alloy assay")
             if not 0 <= value <= 100:
                 raise CalculationError(
                     f"{item['name']} {element} must be between 0 and 100 wt.%."
@@ -139,9 +154,11 @@ def calculate_blend_actual(
     element's charged mass retained in the final metal. Both must be based
     on validated process data. This is not a predictive melt-loss model.
     """
+    final_batch_g = _finite_number(final_batch_g, "Required final metal batch")
+    metal_yield_pct = _finite_number(metal_yield_pct, "Measured metal yield")
     if final_batch_g <= 0:
         raise CalculationError("Required final metal batch must be greater than zero.")
-    if not 0 < float(metal_yield_pct) <= 100:
+    if not 0 < metal_yield_pct <= 100:
         raise CalculationError("Measured metal yield must be greater than 0 and at most 100%.")
     if not elements:
         raise CalculationError("At least one controlled element is required.")
@@ -152,7 +169,7 @@ def calculate_blend_actual(
 
     yield_fraction = float(metal_yield_pct) / 100.0
     for element in elements:
-        recovery = float(element_recovery_pct.get(element, 0.0))
+        recovery = _finite_number(element_recovery_pct.get(element, 0.0), f"{element} recovery")
         if not 0 < recovery <= 100:
             raise CalculationError(
                 f"{element} recovery must be greater than 0 and at most 100%."
@@ -160,7 +177,7 @@ def calculate_blend_actual(
 
     for label, composition in [("Target", target), ("Base metal", base)]:
         for element in elements:
-            value = float(composition.get(element, 0.0))
+            value = _finite_number(composition.get(element, 0.0), f"{label} {element}")
             if not 0 <= value <= 100:
                 raise CalculationError(f"{label} {element} must be between 0 and 100 wt.%.")
 
@@ -172,7 +189,7 @@ def calculate_blend_actual(
 
     for item in master_alloys:
         for element in elements:
-            value = float(item["composition"].get(element, 0.0))
+            value = _finite_number(item["composition"].get(element, 0.0), "Master-alloy assay")
             if not 0 <= value <= 100:
                 raise CalculationError(
                     f"{item['name']} {element} must be between 0 and 100 wt.%."
