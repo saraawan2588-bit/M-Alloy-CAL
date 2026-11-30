@@ -61,7 +61,7 @@ def build_pdf_report(saved: dict) -> bytes:
         ["Casting / supply route", saved.get("casting_route", "Not specified")],
         ["Composition route", saved.get("composition_route", "")],
         ["Calculation basis", saved.get("calculation_basis", "")],
-        ["Required final batch", f"{saved['batch_kg']:.4f} kg"],
+        ["Required final batch", f"{saved['batch_g']:.4f} g"],
     ]
     if saved.get("metal_yield_pct") is not None:
         setup.append(["Measured overall metal yield", f"{saved['metal_yield_pct']:.4f} %"])
@@ -83,12 +83,12 @@ def build_pdf_report(saved: dict) -> bytes:
             assay.append([escape(material["name"]), element, f"{material['composition'].get(element, 0):.6f}"])
     story.append(_table(assay))
     story += [Spacer(1, 3 * mm), Paragraph("4. Calculated charge sheet", styles["Heading2"])]
-    gross = result.get("total_charge_kg", result["batch_kg"])
-    charges = [["Material", "Charge (kg)"], ["Base metal / returns", f"{result['base_metal_kg']:.6f}"]]
-    charges.extend([[escape(item["name"]), f"{item['kg']:.6f}"] for item in result["master_alloys"]])
+    gross = result.get("total_charge_g", result["batch_g"])
+    charges = [["Material", "Charge (g)"], ["Base metal / returns", f"{result['base_metal_g']:.6f}"]]
+    charges.extend([[escape(item["name"]), f"{item['g']:.6f}"] for item in result["master_alloys"]])
     charges.append(["Total gross charge", f"{gross:.6f}"])
-    if "final_metal_kg" in result:
-        charges.append(["Required recovered metal", f"{result['final_metal_kg']:.6f}"])
+    if "final_metal_g" in result:
+        charges.append(["Required recovered metal", f"{result['final_metal_g']:.6f}"])
     story.append(_table(charges, [100 * mm, 70 * mm]))
     story += [Spacer(1, 3 * mm), Paragraph("5. Calculated final chemistry", styles["Heading2"])]
     final_rows = [["Element", "Target (wt.%)", "Calculated (wt.%)", "Difference (wt.%)"]]
