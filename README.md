@@ -45,13 +45,13 @@ The project currently has no automatic crash-reporting or telemetry service. Bug
 ## Current prototype
 
 The guided workflow includes a starter set of registered aluminium casting alloy records:
-- 3xx.x: A356.0, 356.0, 319.0
+- 3xx.x: A356.0, 356.0, 319.0, G356.0
 - 4xx.x: B413.0, 443.0
-- 5xx.x: 535.0
+- 5xx.x: 527.0, 535.0
 
 The calculator's **addition-element selector contains all 118 chemical elements**, including modifiers and microalloying elements such as Sr, Na, Sb, P, B, Ti, Zr and rare-earth elements. The operator selects the elements to balance, then enters target concentration, base-metal assay and supplier-certified master-alloy assays. This does not mean every element is suitable for aluminium foundry use or is available as a master alloy.
 
-The alloy series follow the Aluminum Association cast-alloy designation system. This is **not yet a complete catalogue of every registered casting alloy**. In particular, 2xx.x, 7xx.x, 8xx.x, 9xx.x, and additional 1xx.x / 3xx.x / 4xx.x / 5xx.x grades still need to be added and checked.
+The alloy series follow the Aluminum Association cast-alloy designation system. Nine starter grades are currently included. G356.0, 527.0 and 727.0 were added from the January 2025 addendum. This is **not yet a complete catalogue**; additional 1xx.x / 2xx.x / 3xx.x / 4xx.x / 5xx.x / 7xx.x / 8xx.x / 9xx.x grades still need to be researched and verified.
 
 ## Run locally
 
@@ -89,6 +89,8 @@ The current solver requires at least as many master alloys as controlled element
 
 The starter chemistry entries are transcribed from The Aluminum Association's *Designations and Chemical Composition Limits for Aluminum Alloys in the Form of Castings and Ingot* (Pink Sheets, revised August 2025):
 https://www.aluminum.org/sites/default/files/2025-10/Pink%20Sheets%202025.pdf
+
+January 2025 addendum (includes G356.0, 527.0 and 727.0): https://www.aluminum.org/sites/default/files/2025-01/Addendum_to_2018%20PINK_Sheets_JANUARY_2025.pdf
 
 The Pink Sheets are a registration record maintained by The Aluminum Association. **They are not ASTM standards.** The UI links to ASTM's official catalogue pages for the product route selected:
 
