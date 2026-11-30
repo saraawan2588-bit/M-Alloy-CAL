@@ -17,6 +17,7 @@ a = Analysis(
     binaries=[],
     datas=[
         (str(ROOT / "data" / "aluminium_cast_alloys.json"), "data"),
+        (str(ROOT / "build-assets" / "m-alloy-cal.ico"), "assets"),
     ],
     hiddenimports=hiddenimports,
     hookspath=[],
@@ -34,6 +35,7 @@ exe = EXE(
     a.datas,
     [],
     name="M-Alloy-CAL",
+    icon=str(ROOT / "build-assets" / "m-alloy-cal.ico"),
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
