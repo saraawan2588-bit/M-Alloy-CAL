@@ -2,7 +2,7 @@
 ; Build after PyInstaller has created dist\M-Alloy-CAL.exe.
 #define MyAppName "M-Alloy-CAL"
 #define MyAppVersion "0.2.0"
-#define MyAppPublisher "M-Alloy-CAL"
+#define MyAppPublisher "Sara Awan"
 #define MyAppExeName "M-Alloy-CAL.exe"
 
 [Setup]
