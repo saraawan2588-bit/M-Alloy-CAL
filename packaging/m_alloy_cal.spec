@@ -3,15 +3,13 @@
 #   pyinstaller --clean packaging/m_alloy_cal.spec
 from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_submodules
-
 # Resolve safely whether SPECPATH is provided as the spec directory or file path.
 _spec_location = Path(SPECPATH).resolve()
 _candidates = [_spec_location, _spec_location.parent, _spec_location.parent.parent]
 ROOT = next((path for path in _candidates if (path / "desktop" / "main.py").is_file()), None)
 if ROOT is None:
     raise RuntimeError("Could not locate the M-Alloy-CAL repository root from the spec file.")
-hiddenimports = collect_submodules("PySide6")
+hiddenimports = []  # PyInstaller Qt hooks collect the explicitly imported PySide6 modules.
 
 a = Analysis(
     [str(ROOT / "desktop" / "main.py")],
@@ -39,7 +37,7 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
+    upx=False,
     console=False,
     disable_windowed_traceback=False,
 )
