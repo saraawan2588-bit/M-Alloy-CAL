@@ -81,5 +81,26 @@ class ActualBlendCalculatorTests(unittest.TestCase):
             )
 
 
+    def test_rejects_nan_batch(self):
+        with self.assertRaises(CalculationError):
+            calculate_blend(float("nan"), ["X"], {"X": 10}, {"X": 0},
+                            [{"name": "pure", "composition": {"X": 100}}])
+
+    def test_rejects_infinite_batch(self):
+        with self.assertRaises(CalculationError):
+            calculate_blend(float("inf"), ["X"], {"X": 10}, {"X": 0},
+                            [{"name": "pure", "composition": {"X": 100}}])
+
+    def test_rejects_duplicate_controlled_elements(self):
+        with self.assertRaises(CalculationError):
+            calculate_blend(100, ["X", "X"], {"X": 10}, {"X": 0},
+                            [{"name": "pure X", "composition": {"X": 100}},
+                             {"name": "dilute X", "composition": {"X": 50}}])
+
+    def test_rejects_nan_master_assay(self):
+        with self.assertRaises(CalculationError):
+            calculate_blend(100, ["X"], {"X": 10}, {"X": 0},
+                            [{"name": "bad", "composition": {"X": float("nan")}}])
+
 if __name__ == "__main__":
     unittest.main()
