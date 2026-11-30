@@ -87,7 +87,7 @@ def build_pdf_report(saved):
         ["Casting / supply route", saved.get("casting_route", "Not specified")],
         ["Composition route", saved.get("composition_route", "")],
         ["Calculation basis", saved.get("calculation_basis", "")],
-        ["Required final batch", f'{saved["batch_kg"]:.4f} kg'],
+        ["Required final batch", f'{saved["batch_g"]:.4f} g'],
     ]
     if saved.get("metal_yield_pct") is not None:
         setup.append(["Measured overall metal yield", f'{saved["metal_yield_pct"]:.4f} %'])
@@ -109,11 +109,11 @@ def build_pdf_report(saved):
             assay.append([material["name"], element, f'{material["composition"].get(element, 0):.6f}'])
     story.append(_report_table(assay))
     story += [Spacer(1, 3*mm), Paragraph("4. Calculated charge sheet", styles["Heading2"])]
-    charges = [["Material", "Charge (kg)"], ["Base metal / returns", f'{result["base_metal_kg"]:.6f}']]
-    charges.extend([[item["name"], f'{item["kg"]:.6f}'] for item in result["master_alloys"]])
-    charges.append(["Total gross charge", f'{result.get("total_charge_kg", result["batch_kg"]):.6f}'])
-    if "final_metal_kg" in result:
-        charges.append(["Required recovered metal", f'{result["final_metal_kg"]:.6f}'])
+    charges = [["Material", "Charge (g)"], ["Base metal / returns", f'{result["base_metal_g"]:.6f}']]
+    charges.extend([[item["name"], f'{item["g"]:.6f}'] for item in result["master_alloys"]])
+    charges.append(["Total gross charge", f'{result.get("total_charge_g", result["batch_g"]):.6f}'])
+    if "final_metal_g" in result:
+        charges.append(["Required recovered metal", f'{result["final_metal_g"]:.6f}'])
     story.append(_report_table(charges, [100*mm, 70*mm]))
     story += [Spacer(1, 3*mm), Paragraph("5. Calculated final chemistry", styles["Heading2"])]
     final_rows = [["Element", "Target (wt.%)", "Calculated (wt.%)", "Difference (wt.%)"]]
@@ -145,17 +145,17 @@ st.markdown("""
 html, body, [class*="css"], [data-testid="stAppViewContainer"] {font-family:'DM Sans',sans-serif;}
 h1,h2,h3,h4 {font-family:'Manrope',sans-serif;letter-spacing:-.025em;}
 .block-container {max-width:1240px;padding-top:1.4rem;padding-bottom:3rem;}
-.hero {padding:2.2rem 1.6rem;border-radius:18px;color:white;text-align:center;margin-bottom:1rem;background:linear-gradient(90deg,rgba(8,24,37,.90),rgba(13,65,78,.72)),url('https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1800&q=85') center/cover;}
+.hero {padding:2.2rem 1.6rem;border-radius:18px;color:white;text-align:center;margin-bottom:1rem;bacground:linear-gradient(90deg,rgba(8,24,37,.90),rgba(13,65,78,.72)),url('https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1800&q=85') center/cover;}
 .hero h1 {color:white;margin:0 0 .4rem 0;font-size:2.45rem;font-weight:800;}
 .hero p {color:rgba(255,255,255,.72);margin:0;font-size:1rem;}
 div[data-testid="stAlert"] p,.intro-copy {opacity:.5;}
-div[data-testid="stTabs"] [data-baseweb="tab-list"] {justify-content:flex-end;gap:.35rem;border-bottom:1px solid var(--secondary-background-color);}
+div[data-testid="stTabs"] [data-baseweb="tab-list"] {justify-content:flex-end;gap:.35rem;border-bottom:1px solid var(--secondary-bacground-color);}
 div[data-testid="stTabs"] button[data-baseweb="tab"] {font-weight:600;padding:.65rem .95rem;}
-div[data-testid="stMetric"] {background:var(--secondary-background-color);color:var(--text-color);border:1px solid var(--border-color,#8885);padding:.8rem 1rem;border-radius:12px;}
+div[data-testid="stMetric"] {bacground:var(--secondary-bacground-color);color:var(--text-color);border:1px solid var(--border-color,#8885);padding:.8rem 1rem;border-radius:12px;}
 div.stButton > button[kind="primary"] {min-height:3.15rem;font-size:1rem;font-weight:700;border-radius:10px;}
 div[data-testid="stExpander"] {border-radius:10px;}
 div[data-testid="stNumberInput"] label,div[data-testid="stTextInput"] label {color:var(--text-color)!important;}
-div[data-testid="stNumberInput"] input,div[data-testid="stTextInput"] input {background:var(--secondary-background-color)!important;color:var(--text-color)!important;border-color:var(--border-color,#8885)!important;}
+div[data-testid="stNumberInput"] input,div[data-testid="stTextInput"] input {bacground:var(--secondary-bacground-color)!important;color:var(--text-color)!important;border-color:var(--border-color,#8885)!important;}
 div[data-testid="stNumberInput"] button {color:var(--text-color)!important;border-color:var(--border-color,#8885)!important;}
 div[data-testid="stVerticalBlockBorderWrapper"] {border-color:var(--border-color,#8885)!important;}
 </style>
@@ -255,11 +255,11 @@ with calculator_tab:
     st.markdown("### 2 · Required batch and target chemistry")
     left, right = st.columns([1, 2])
     with left:
-        batch_kg = st.number_input(
-            "Required finished batch (kg)", min_value=0.1, value=100.0,
+        batch_g = st.number_input(
+            "Required finished batch (g)", min_value=1.0, value=100000.0,
             step=5.0, format="%.2f",
         )
-        st.metric("Target batch", f"{batch_kg:,.2f} kg")
+        st.metric("Target batch", f"{batch_g:,.2f} g")
     with right:
         st.caption("Target values start at the midpoint of the registered range. Adjust to your approved melt target.")
         grade_target = {}
@@ -334,7 +334,7 @@ with calculator_tab:
                     element_recovery[element] = st.number_input(
                         f"{element} recovery (%)",
                         min_value=0.01, max_value=100.0, value=100.0,
-                        step=0.1, format="%.2f",
+                        step=1.0, format="%.2f",
                         key=f'element_recovery_{selected["designation"]}_{element}',
                         help="Use a validated process-specific recovery value for this element, not a guessed value."
                     )
@@ -397,15 +397,15 @@ with calculator_tab:
                     raise CalculationError("Confirm that the actual-mode yield and element recoveries are measured and validated before calculating.")
                 if calculation_basis == "Ideal theoretical":
                     result = calculate_blend(
-                        batch_kg, controlled_elements, target, base, master_alloys
+                        batch_g, controlled_elements, target, base, master_alloys
                     )
                 else:
                     result = calculate_blend_actual(
-                        batch_kg, controlled_elements, target, base, master_alloys,
+                        batch_g, controlled_elements, target, base, master_alloys,
                         metal_yield_pct, element_recovery
                     )
                 st.session_state["last_calculation_audit"] = {
-                    "batch_kg": float(batch_kg),
+                    "batch_g": float(batch_g),
                     "elements": list(controlled_elements),
                     "target": dict(target),
                     "base": dict(base),
@@ -425,25 +425,25 @@ with calculator_tab:
                 st.success(f"{calculation_basis} calculation completed.")
                 st.markdown("## Charge sheet")
                 charge_rows = [
-                    {"Material": "Base metal / returns", "Charge (kg)": round(result["base_metal_kg"], 2)}
+                    {"Material": "Base metal / returns", "Charge (g)": round(result["base_metal_g"], 2)}
                 ]
                 charge_rows.extend(
-                    {"Material": item["name"], "Charge (kg)": round(item["kg"], 2)}
+                    {"Material": item["name"], "Charge (g)": round(item["g"], 2)}
                     for item in result["master_alloys"]
                 )
                 st.dataframe(charge_rows, use_container_width=True, hide_index=True)
                 result_cols = st.columns(min(4, len(result["master_alloys"]) + 1))
                 with result_cols[0]:
-                    st.metric("Base metal / returns", f'{result["base_metal_kg"]:,.2f} kg')
+                    st.metric("Base metal / returns", f'{result["base_metal_g"]:,.2f} g')
                 for idx, item in enumerate(result["master_alloys"], start=1):
                     with result_cols[idx % len(result_cols)]:
-                        st.metric(item["name"], f'{item["kg"]:,.2f} kg')
+                        st.metric(item["name"], f'{item["g"]:,.2f} g')
                 if calculation_basis == "Ideal theoretical":
-                    st.metric("Final batch mass", f'{result["batch_kg"]:,.2f} kg')
+                    st.metric("Final batch mass", f'{result["batch_g"]:,.2f} g')
                 else:
                     actual_cols = st.columns(3)
-                    actual_cols[0].metric("Required recovered metal", f'{result["final_metal_kg"]:,.2f} kg')
-                    actual_cols[1].metric("Total gross charge", f'{result["total_charge_kg"]:,.2f} kg')
+                    actual_cols[0].metric("Required recovered metal", f'{result["final_metal_g"]:,.2f} g')
+                    actual_cols[1].metric("Total gross charge", f'{result["total_charge_g"]:,.2f} g')
                     actual_cols[2].metric("Measured metal yield", f'{result["metal_yield_pct"]:.2f} %')
                     st.caption("The base metal and master-alloy charge masses above sum to gross charge mass. The requested final batch is the recovered metal mass after the measured overall yield is applied.")
 
@@ -559,9 +559,9 @@ with audit_tab:
     st.markdown("""
 | Symbol | Meaning | Unit |
 |---|---|---|
-| \(M\) | Required final batch mass | kg |
-| \(m_0\) | Base-metal / returns mass | kg |
-| \(m_i\) | Mass of master alloy \(i\) | kg |
+| \(M\) | Required final batch mass | g |
+| \(m_0\) | Base-metal / returns mass | g |
+| \(m_i\) | Mass of master alloy \(i\) | g |
 | \(b_E\) | Element \(E\) in base metal | wt.% |
 | \(a_{i,E}\) | Element \(E\) in master alloy \(i\) | wt.% |
 | \(t_E\) | Target concentration of element \(E\) | wt.% |
@@ -580,7 +580,7 @@ with audit_tab:
     st.latex(r"C_E=100\frac{m_{E,total}}{M}")
     st.markdown("**D. Rearranged simultaneous equation solved by the software**")
     st.latex(r"\sum_i m_i(a_{i,E}-b_E)=M(t_E-b_E)")
-    st.caption("Concentrations in the solver equation are numerical wt.% values (e.g. 7.0 means 7.0 wt.%), not fractions. Masses are kg. The solver searches square subsets of master alloys and accepts a non-negative solution that leaves non-negative base metal.")
+    st.caption("Concentrations in the solver equation are numerical wt.% values (e.g. 7.0 means 7.0 wt.%), not fractions. Masses are g. The solver searches square subsets of master alloys and accepts a non-negative solution that leaves non-negative base metal.")
 
     st.markdown("### 3 · Manual verification procedure")
     st.markdown("""
@@ -588,19 +588,19 @@ with audit_tab:
 2. For every controlled element, record its base assay \(b_E\) and target \(t_E\).
 3. Record every master-alloy assay \(a_{i,E}\) from its certificate and its calculated addition \(m_i\).
 4. Add all material masses: base metal plus all master alloys. This must equal \(M\).
-5. For each element, calculate the kg contributed by the base metal and by each master alloy.
+5. For each element, calculate the g contributed by the base metal and by each master alloy.
 6. Add the element contributions, divide by \(M\), and multiply by 100 to obtain final wt.%.
 7. Compare this result with the target and the software's reported achieved composition.
-8. Use unrounded masses for the audit. Rounding each charge to 0.01 kg before checking can create a small apparent error.
+8. Use unrounded masses for the audit. Rounding each charge to 0.01 g before checking can create a small apparent error.
 """)
 
     st.markdown("### 4 · Worked example: one master alloy")
-    st.write("Assume a 100.00 kg final batch, base-metal Si = 0.50 wt.%, target Si = 7.00 wt.%, and an Al–50Si master alloy containing 50.00 wt.% Si. This is a mathematical example only.")
-    st.latex(r"m_{Al-50Si}=\frac{100(7.00-0.50)}{50.00-0.50}=13.1313\;kg")
-    st.latex(r"m_0=100-13.1313=86.8687\;kg")
-    st.latex(r"m_{Si}=86.8687(0.005)+13.1313(0.50)=7.0000\;kg")
+    st.write("Assume a 100.00 g final batch, base-metal Si = 0.50 wt.%, target Si = 7.00 wt.%, and an Al–50Si master alloy containing 50.00 wt.% Si. This is a mathematical example only.")
+    st.latex(r"m_{Al-50Si}=\frac{100(7.00-0.50)}{50.00-0.50}=13.1313\;g")
+    st.latex(r"m_0=100-13.1313=86.8687\;g")
+    st.latex(r"m_{Si}=86.8687(0.005)+13.1313(0.50)=7.0000\;g")
     st.latex(r"C_{Si}=100\frac{7.0000}{100}=7.0000\;wt.\%")
-    st.success("Check: 86.8687 kg + 13.1313 kg = 100.0000 kg, and the calculated Si is 7.0000 wt.%.")
+    st.success("Check: 86.8687 g + 13.1313 g = 100.0000 g, and the calculated Si is 7.0000 wt.%.")
 
     st.markdown("### 5 · Automatic audit of the latest calculation")
     saved = st.session_state.get("last_calculation_audit")
@@ -608,17 +608,17 @@ with audit_tab:
         st.info("No result is stored in this session yet. Run a calculation in the Charge calculator tab, then return here.")
     else:
         audit_result = saved["result"]
-        audit_batch = saved["batch_kg"]
-        audit_base_mass = audit_result["base_metal_kg"]
-        audit_additions = [item["kg"] for item in audit_result["master_alloys"]]
+        audit_batch = saved["batch_g"]
+        audit_base_mass = audit_result["base_metal_g"]
+        audit_additions = [item["g"] for item in audit_result["master_alloys"]]
         audit_total = audit_base_mass + sum(audit_additions)
-        expected_charge = audit_result.get("total_charge_kg", audit_batch)
+        expected_charge = audit_result.get("total_charge_g", audit_batch)
         mass_error = audit_total - expected_charge
         metrics = st.columns(4)
-        metrics[0].metric("Required final metal", f"{audit_batch:,.6f} kg")
-        metrics[1].metric("Expected gross charge", f"{expected_charge:,.6f} kg")
-        metrics[2].metric("Reconstructed charge", f"{audit_total:,.6f} kg")
-        metrics[3].metric("Mass difference", f"{mass_error:+.8f} kg")
+        metrics[0].metric("Required final metal", f"{audit_batch:,.6f} g")
+        metrics[1].metric("Expected gross charge", f"{expected_charge:,.6f} g")
+        metrics[2].metric("Reconstructed charge", f"{audit_total:,.6f} g")
+        metrics[3].metric("Mass difference", f"{mass_error:+.8f} g")
 
         audit_rows = []
         for element in saved["elements"]:
@@ -633,9 +633,9 @@ with audit_tab:
             recalculated = 100.0 * retained_element / audit_batch
             audit_rows.append({
                 "Element": element,
-                "Base contribution (kg)": base_element,
-                "Master-alloy contribution (kg)": master_element,
-                "Total element (kg)": total_element,
+                "Base contribution (g)": base_element,
+                "Master-alloy contribution (g)": master_element,
+                "Total element (g)": total_element,
                 "Target (wt.%)": saved["target"][element],
                 "Independent recalculation (wt.%)": recalculated,
                 "Software result (wt.%)": audit_result["achieved_wt_pct"][element],
