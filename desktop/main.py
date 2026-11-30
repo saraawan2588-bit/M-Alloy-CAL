@@ -763,13 +763,20 @@ class MainWindow(QMainWindow):
         p = QVBoxLayout(panel)
         for line in (
             f"Version: {APP_VERSION}",
-            "Platform target: Windows 10/11, 64-bit",
+            "Platform target: Windows 10 and Windows 11, 64-bit (x64); Windows 7 is not supported.",
+            "Compatibility status: Windows 10/11 are the intended targets; clean-machine verification is still required.",
             "Interface: PySide6 / Qt",
             "Calculation engine: shared root-level calculator.py",
             "Reference data: local JSON file bundled with the application",
             "No web server or internet connection is required for calculations or PDF export.",
             "Custom composition mode accepts any selected chemical elements; the bundled registered-grade library currently focuses on aluminium castings.",
-            "The Streamlit web application is a separate entry point and is not replaced by this desktop app.",
+            "The Streamlit web application is a separate browser-based edition; its public URL will be added when deployment is complete.",
+            "Educational project developed by Sara Awan, DMME, PIEAS, Batch 2024–2028. This is the author's academic context, not a claim of formal institutional endorsement.",
+            "AI-assisted software-development support: ChatGPT. The engineering concept, requirements and project direction are the author's.",
+            "Bug reports: temporarymail09871234@gmail.com",
+            "Professional enquiries and feedback: sara.amara2588@gmail.com",
+            "Interested in a macOS version? Please send feedback to the professional email address.",
+            "No automatic crash reporting or telemetry is included.",
         ):
             label = QLabel(line)
             label.setWordWrap(True)
