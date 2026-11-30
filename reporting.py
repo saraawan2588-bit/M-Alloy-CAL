@@ -95,7 +95,7 @@ def build_pdf_report(saved: dict) -> bytes:
     for element in elements:
         actual = result["achieved_wt_pct"][element]
         target = saved["target"][element]
-        final_rows.append([element, f"{target:.3f}", f"{actual:.3f}", f"{actual-target:+.6f}"])
+        final_rows.append([element, f"{target:.4f}", f"{actual:.4f}", f"{actual-target:+.4f}"])
     story.append(_table(final_rows))
     story += [
         Spacer(1, 4 * mm), Paragraph("Important limitations", styles["Heading2"]),
