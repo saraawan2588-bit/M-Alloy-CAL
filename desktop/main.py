@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QFont, QIcon
+from PySide6.QtGui import QColor, QFont, QIcon, QPalette
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDoubleSpinBox, QFileDialog, QFrame,
     QHBoxLayout, QHeaderView, QLabel, QLineEdit, QListWidget,
@@ -613,27 +613,27 @@ class MainWindow(QMainWindow):
         self.navigation.currentRowChanged.connect(self.pages.setCurrentIndex)
 
         self.setStyleSheet("""
-            QMainWindow, QWidget { bacground: #f4f6f9; color: #172334; }
-            #sidebar { bacground: #142235; }
+            QMainWindow, QWidget { background: #f4f6f9; color: #172334; }
+            #sidebar { background: #142235; }
             #brand { color: white; font-size: 21px; font-weight: 800; letter-spacing: 1px; }
             #brandSubtitle { color: #91a5bc; font-size: 9px; letter-spacing: 2px; }
-            #navigation { bacground: transparent; border: 0; color: #c6d2df; }
+            #navigation { background: transparent; border: 0; color: #c6d2df; }
             #navigation::item { padding: 13px 12px; border-radius: 7px; margin: 3px 0; }
-            #navigation::item:selected { bacground: #29435f; color: white; }
+            #navigation::item:selected { background: #29435f; color: white; }
             #offlineStatus { color: #a9d9bd; font-size: 11px; padding: 12px 4px; }
             #pageTitle { font-size: 25px; font-weight: 750; }
             #muted { color: #6b7a8d; }
-            #statCard, #panel { bacground: white; border: 1px solid #e1e7ee; border-radius: 12px; }
+            #statCard, #panel { background: white; border: 1px solid #e1e7ee; border-radius: 12px; }
             #statValue { font-size: 25px; font-weight: 750; color: #173b60; }
             #panelTitle { font-size: 15px; font-weight: 700; }
-            #warningText { color: #8a5715; bacground: #fff5df; border: 1px solid #f0d9a6; border-radius: 7px; padding: 9px; }
-            QTableWidget { bacground: white; border: 1px solid #dce4ec; gridline-color: #edf0f4; }
-            QHeaderView::section { bacground: #edf2f7; padding: 8px; border: 0; font-weight: 650; }
-            QPushButton { bacground: #e6edf4; color: #18334e; border: 1px solid #d0dce7; border-radius: 7px; padding: 8px 12px; font-weight: 600; }
-            QPushButton:hover { bacground: #d8e5f0; }
-            QPushButton#primaryButton { bacground: #1d5b8f; color: white; border: 0; padding: 10px 18px; }
-            QPushButton#primaryButton:hover { bacground: #174a75; }
-            QComboBox, QDoubleSpinBox, QLineEdit { bacground: white; border: 1px solid #cbd6e1; border-radius: 5px; padding: 6px; }
+            #warningText { color: #8a5715; background: #fff5df; border: 1px solid #f0d9a6; border-radius: 7px; padding: 9px; }
+            QTableWidget { background: white; border: 1px solid #dce4ec; gridline-color: #edf0f4; }
+            QHeaderView::section { background: #edf2f7; padding: 8px; border: 0; font-weight: 650; }
+            QPushButton { background: #e6edf4; color: #18334e; border: 1px solid #d0dce7; border-radius: 7px; padding: 8px 12px; font-weight: 600; }
+            QPushButton:hover { background: #d8e5f0; }
+            QPushButton#primaryButton { background: #1d5b8f; color: white; border: 0; padding: 10px 18px; }
+            QPushButton#primaryButton:hover { background: #174a75; }
+            QComboBox, QDoubleSpinBox, QLineEdit { background: white; border: 1px solid #cbd6e1; border-radius: 5px; padding: 6px; }
         """)
 
     def _page(self, title: str, description: str) -> tuple[QWidget, QVBoxLayout]:
@@ -782,6 +782,15 @@ class MainWindow(QMainWindow):
             label = QLabel(line)
             label.setWordWrap(True)
             p.addWidget(label)
+        for caption, href, label_text in (
+            ("Open web application", "https://m-alloy-cal.streamlit.app/", "https://m-alloy-cal.streamlit.app/"),
+            ("Bug reports", "mailto:temporarymail09871234@gmail.com", "temporarymail09871234@gmail.com"),
+            ("Professional enquiries and feedback", "mailto:sara.amara2588@gmail.com", "sara.amara2588@gmail.com"),
+        ):
+            link = QLabel(f'<a href="{href}">{caption}: {label_text}</a>')
+            link.setOpenExternalLinks(True)
+            link.setWordWrap(True)
+            p.addWidget(link)
         layout.addWidget(panel)
         layout.addStretch(1)
         return page
@@ -791,6 +800,21 @@ def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
     app.setApplicationVersion(APP_VERSION)
+    # Use a consistent light palette regardless of the Windows/system dark theme.
+    app.setStyle("Fusion")
+    palette = QPalette()
+    palette.setColor(QPalette.ColorRole.Window, QColor("#f4f6f9"))
+    palette.setColor(QPalette.ColorRole.WindowText, QColor("#172334"))
+    palette.setColor(QPalette.ColorRole.Base, QColor("#ffffff"))
+    palette.setColor(QPalette.ColorRole.AlternateBase, QColor("#edf2f7"))
+    palette.setColor(QPalette.ColorRole.ToolTipBase, QColor("#ffffff"))
+    palette.setColor(QPalette.ColorRole.ToolTipText, QColor("#172334"))
+    palette.setColor(QPalette.ColorRole.Text, QColor("#172334"))
+    palette.setColor(QPalette.ColorRole.Button, QColor("#e6edf4"))
+    palette.setColor(QPalette.ColorRole.ButtonText, QColor("#18334e"))
+    palette.setColor(QPalette.ColorRole.Highlight, QColor("#1d5b8f"))
+    palette.setColor(QPalette.ColorRole.HighlightedText, QColor("#ffffff"))
+    app.setPalette(palette)
     app.setWindowIcon(QIcon(str(resource_path('assets/m-alloy-cal.ico'))))
     app.setFont(QFont("Segoe UI", 9))
     try:
