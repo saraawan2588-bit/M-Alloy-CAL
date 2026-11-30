@@ -145,17 +145,17 @@ st.markdown("""
 html, body, [class*="css"], [data-testid="stAppViewContainer"] {font-family:'DM Sans',sans-serif;}
 h1,h2,h3,h4 {font-family:'Manrope',sans-serif;letter-spacing:-.025em;}
 .block-container {max-width:1240px;padding-top:1.4rem;padding-bottom:3rem;}
-.hero {padding:2.2rem 1.6rem;border-radius:18px;color:white;text-align:center;margin-bottom:1rem;bacground:linear-gradient(90deg,rgba(8,24,37,.90),rgba(13,65,78,.72)),url('https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1800&q=85') center/cover;}
+.hero {padding:2.2rem 1.6rem;border-radius:18px;color:white;text-align:center;margin-bottom:1rem;background:linear-gradient(90deg,rgba(8,24,37,.90),rgba(13,65,78,.72)),url('https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1800&q=85') center/cover;}
 .hero h1 {color:white;margin:0 0 .4rem 0;font-size:2.45rem;font-weight:800;}
 .hero p {color:rgba(255,255,255,.72);margin:0;font-size:1rem;}
 div[data-testid="stAlert"] p,.intro-copy {opacity:.5;}
-div[data-testid="stTabs"] [data-baseweb="tab-list"] {justify-content:flex-end;gap:.35rem;border-bottom:1px solid var(--secondary-bacground-color);}
+div[data-testid="stTabs"] [data-baseweb="tab-list"] {justify-content:flex-end;gap:.35rem;border-bottom:1px solid var(--secondary-background-color);}
 div[data-testid="stTabs"] button[data-baseweb="tab"] {font-weight:600;padding:.65rem .95rem;}
-div[data-testid="stMetric"] {bacground:var(--secondary-bacground-color);color:var(--text-color);border:1px solid var(--border-color,#8885);padding:.8rem 1rem;border-radius:12px;}
+div[data-testid="stMetric"] {background:var(--secondary-background-color);color:var(--text-color);border:1px solid var(--border-color,#8885);padding:.8rem 1rem;border-radius:12px;}
 div.stButton > button[kind="primary"] {min-height:3.15rem;font-size:1rem;font-weight:700;border-radius:10px;}
 div[data-testid="stExpander"] {border-radius:10px;}
 div[data-testid="stNumberInput"] label,div[data-testid="stTextInput"] label {color:var(--text-color)!important;}
-div[data-testid="stNumberInput"] input,div[data-testid="stTextInput"] input {bacground:var(--secondary-bacground-color)!important;color:var(--text-color)!important;border-color:var(--border-color,#8885)!important;}
+div[data-testid="stNumberInput"] input,div[data-testid="stTextInput"] input {background:var(--secondary-background-color)!important;color:var(--text-color)!important;border-color:var(--border-color,#8885)!important;}
 div[data-testid="stNumberInput"] button {color:var(--text-color)!important;border-color:var(--border-color,#8885)!important;}
 div[data-testid="stVerticalBlockBorderWrapper"] {border-color:var(--border-color,#8885)!important;}
 </style>
