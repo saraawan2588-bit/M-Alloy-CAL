@@ -72,7 +72,7 @@ python -m unittest discover -s tests -v
 
 ## Units and precision
 
-- Charge masses are displayed in **kg**, rounded to 0.01 kg for readability.
+- Charge masses are displayed in **g**, rounded to 0.01 g for readability.
 - Composition values are entered in **wt.%**.
 - Low-level elements not present in the selected grade's main chemistry table use four decimal places in input fields.
 - 1 wt.% = 10,000 ppm. Convert ppm to wt.% before entry.
@@ -107,7 +107,7 @@ For a final batch mass `M`, base-metal composition `b_j`, target composition `t_
 sum_i m_i (a_ij - b_j) = M (t_j - b_j)
 ```
 
-Compositions are wt.% and masses are kg. The engine searches exact square subsets of the selected master alloys and accepts a non-negative solution that leaves non-negative base metal. If no exact feasible combination exists, it reports an error.
+Compositions are wt.% and masses are g. The engine searches exact square subsets of the selected master alloys and accepts a non-negative solution that leaves non-negative base metal. If no exact feasible combination exists, it reports an error.
 
 The current model does not account for element recovery, oxidation, fading, dross/slag losses, melt loss, evaporation, charge contamination, unentered trace elements, assay uncertainty, or economic optimization. It balances only the elements selected by the operator. It does not certify full alloy chemistry compliance or determine whether a modifier treatment is effective or compatible with the process.
 
@@ -133,7 +133,7 @@ The **Calculation audit** tab provides the equations needed to check the softwar
 - Final element concentration: `CE = 100 × mE,total / M`
 - Solver balance: `sum[mi × (ai,E - bE)] = M × (tE - bE)`
 
-Here, M and mi are in kg; bE, ai,E, and tE are numerical wt.% values. The audit tab also stores the most recent calculation in the Streamlit session and independently reconstructs total charge mass and the mass/concentration of each selected element from the returned charge quantities.
+Here, M and mi are in g; bE, ai,E, and tE are numerical wt.% values. The audit tab also stores the most recent calculation in the Streamlit session and independently reconstructs total charge mass and the mass/concentration of each selected element from the returned charge quantities.
 
 ### Weight loss and recovery are not included in the present solver
 
