@@ -624,6 +624,14 @@ class MainWindow(QMainWindow):
             #offlineStatus { color: #a9d9bd; font-size: 11px; padding: 12px 4px; }
             #pageTitle { font-size: 25px; font-weight: 750; }
             #muted { color: #4b5c70; }
+            #aboutHero { background: #173b60; border: 1px solid #244f78; border-radius: 14px; }
+            #aboutBrand { color: #ffffff; font-size: 25px; font-weight: 800; letter-spacing: 2px; }
+            #aboutSubtitle { color: #d5e5f3; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
+            #aboutVersion { color: #ffffff; font-size: 12px; }
+            #aboutKey { color: #40546a; font-weight: 700; }
+            #aboutValue { color: #172334; }
+            #aboutLink { color: #075b9a; font-weight: 700; text-decoration: underline; }
+            #aboutLink:hover { color: #0b76bf; }
             QLabel { color: #172334; }
             QLabel#brandSubtitle { color: #c4d1df; }
             QLabel#warningText { color: #633b08; }
@@ -638,7 +646,14 @@ class MainWindow(QMainWindow):
             QTableWidget::item:selected { background: #245b88; color: #ffffff; }
             QHeaderView::section { background: #e5ebf2; color: #24364b; padding: 8px; border: 0; font-weight: 700; }
             QComboBox QAbstractItemView { background: #ffffff; color: #172334; selection-background-color: #245b88; selection-color: #ffffff; }
-            QLineEdit, QDoubleSpinBox { color: #172334; selection-background-color: #245b88; selection-color: #ffffff; }
+            QLineEdit, QDoubleSpinBox, QComboBox { color: #172334; background: #ffffff; selection-background-color: #1d5b8f; selection-color: #ffffff; }
+            QLineEdit { padding: 7px 8px; min-height: 22px; border: 1px solid #aebdcb; }
+            QLineEdit:focus, QDoubleSpinBox:focus, QComboBox:focus { border: 2px solid #1d5b8f; background: #f4f9ff; color: #10243a; }
+            QTableWidget QLineEdit, QAbstractItemView QLineEdit { color: #10243a; background: #ffffff; selection-background-color: #1d5b8f; selection-color: #ffffff; border: 2px solid #1d5b8f; padding: 5px; }
+            QTableWidget QLineEdit:focus { color: #10243a; background: #ffffff; }
+            QComboBox QAbstractItemView { color: #172334; background: #ffffff; selection-background-color: #1d5b8f; selection-color: #ffffff; }
+            QAbstractItemView::item { color: #172334; background: #ffffff; padding: 6px; }
+            QAbstractItemView::item:selected { color: #ffffff; background: #1d5b8f; }
             QPushButton:disabled { color: #59697b; background: #e2e8f0; border-color: #cbd5e1; }
             QToolTip { color: #172334; background: #ffffff; border: 1px solid #94a3b8; }
             QPushButton { background: #e6edf4; color: #18334e; border: 1px solid #d0dce7; border-radius: 7px; padding: 8px 12px; font-weight: 600; }
@@ -788,44 +803,94 @@ class MainWindow(QMainWindow):
     def _about_page(self) -> QWidget:
         page, layout = self._page(
             "About M-Alloy-CAL",
-            "An offline-first, element-based alloy charge calculator. The starter reference catalogue currently focuses on aluminium castings."
+            "An offline-first engineering tool for alloy charge calculations, technical learning and review."
         )
-        panel = QFrame()
-        panel.setObjectName("panel")
-        p = QVBoxLayout(panel)
-        for line in (
-            f"Version: {APP_VERSION}",
-            "Platform target: Windows 10 and Windows 11, 64-bit (x64); Windows 7 is not supported.",
-            "Compatibility status: Windows 10/11 are the intended targets; clean-machine verification is still required.",
-            "Interface: PySide6 / Qt",
-            "Calculation engine: shared root-level calculator.py",
-            "Reference data: local JSON file bundled with the application",
-            "No web server or internet connection is required for calculations or PDF export.",
-            "Custom composition mode accepts any selected chemical elements; the bundled registered-grade library currently focuses on aluminium castings.",
-            "The Streamlit web application is available at https://m-alloy-cal.streamlit.app/.",
-            "Educational project developed by Sara Awan, DMME, PIEAS, Batch 2024–2028. This is the author's academic context, not a claim of formal institutional endorsement.",
-            "AI-assisted software-development support: ChatGPT. The engineering concept, requirements and project direction are the author's.",
-            "Bug reports: temporarymail09871234@gmail.com",
-            "Professional enquiries and feedback: sara.amara2588@gmail.com",
-            "Interested in a macOS version? Please send feedback to the professional email address.",
-            "No automatic crash reporting or telemetry is included.",
+        layout.setSpacing(14)
+
+        hero = QFrame()
+        hero.setObjectName("aboutHero")
+        hero_layout = QVBoxLayout(hero)
+        hero_layout.setContentsMargins(22, 20, 22, 20)
+        for text, object_name in (
+            ("M-ALLOY-CAL", "aboutBrand"),
+            ("ALLOY CHARGE CALCULATION WORKSPACE", "aboutSubtitle"),
+            (f"Desktop edition  ·  Version {APP_VERSION}", "aboutVersion"),
         ):
-            label = QLabel(line)
-            label.setWordWrap(True)
-            p.addWidget(label)
-        for caption, href, label_text in (
-            ("Open web application", "https://m-alloy-cal.streamlit.app/", "https://m-alloy-cal.streamlit.app/"),
-            ("Bug reports", "mailto:temporarymail09871234@gmail.com", "temporarymail09871234@gmail.com"),
+            label = QLabel(text)
+            label.setObjectName(object_name)
+            hero_layout.addWidget(label)
+        layout.addWidget(hero)
+
+        def add_detail_card(title: str, rows: list[tuple[str, str]]) -> None:
+            card = QFrame()
+            card.setObjectName("panel")
+            card_layout = QVBoxLayout(card)
+            card_layout.setContentsMargins(18, 16, 18, 16)
+            heading = QLabel(title)
+            heading.setObjectName("panelTitle")
+            card_layout.addWidget(heading)
+            for caption, value in rows:
+                row = QHBoxLayout()
+                key = QLabel(caption)
+                key.setObjectName("aboutKey")
+                key.setMinimumWidth(142)
+                detail = QLabel(value)
+                detail.setObjectName("aboutValue")
+                detail.setWordWrap(True)
+                row.addWidget(key)
+                row.addWidget(detail, 1)
+                card_layout.addLayout(row)
+            layout.addWidget(card)
+
+        add_detail_card("Project and development", [
+            ("Developed by", "Sara Awan"),
+            ("Academic context", "Department of Materials and Metallurgy Engineering (DMME), PIEAS · Batch 2024–2028"),
+            ("Development support", "ChatGPT assisted with software development. The engineering concept, requirements and project direction are the author's."),
+        ])
+        add_detail_card("Application details", [
+            ("Platform", "Windows 10 and Windows 11 · 64-bit (x64). Windows 7 is not supported."),
+            ("Technology", "PySide6 / Qt desktop interface using the shared calculator.py calculation engine."),
+            ("Operation", "Reference data is bundled locally. Calculations and PDF export work offline."),
+            ("Scope", "Custom element-based calculations are supported. The registered-grade catalogue currently focuses on selected aluminium casting alloys."),
+            ("Privacy", "No automatic crash reporting or telemetry is included."),
+        ])
+
+        contact = QFrame()
+        contact.setObjectName("panel")
+        contact_layout = QVBoxLayout(contact)
+        contact_layout.setContentsMargins(18, 16, 18, 16)
+        heading = QLabel("Connect and provide feedback")
+        heading.setObjectName("panelTitle")
+        contact_layout.addWidget(heading)
+        for caption, href, detail in (
+            ("Open web application", "https://m-alloy-cal.streamlit.app/", "Browser-based Streamlit edition"),
+            ("Report a bug", "mailto:temporarymail09871234@gmail.com", "temporarymail09871234@gmail.com"),
             ("Professional enquiries and feedback", "mailto:sara.amara2588@gmail.com", "sara.amara2588@gmail.com"),
         ):
-            link = QLabel(f'<a href="{href}">{caption}: {label_text}</a>')
+            link = QLabel(f'<a href="{href}">{caption}</a>')
+            link.setObjectName("aboutLink")
             link.setOpenExternalLinks(True)
-            link.setWordWrap(True)
-            p.addWidget(link)
-        layout.addWidget(panel)
+            contact_layout.addWidget(link)
+            note = QLabel(detail)
+            note.setObjectName("muted")
+            note.setWordWrap(True)
+            contact_layout.addWidget(note)
+        mac_note = QLabel("Interested in a macOS edition? Please send feedback to the professional email above.")
+        mac_note.setObjectName("muted")
+        mac_note.setWordWrap(True)
+        contact_layout.addWidget(mac_note)
+        layout.addWidget(contact)
+
+        disclaimer = QLabel(
+            "M-Alloy-CAL is an educational engineering tool, not a certified production-control system. "
+            "Verify specifications, assays and process assumptions before industrial use. "
+            "PIEAS is stated as the author's academic context; this does not imply formal institutional endorsement."
+        )
+        disclaimer.setObjectName("warningText")
+        disclaimer.setWordWrap(True)
+        layout.addWidget(disclaimer)
         layout.addStretch(1)
         return page
-
 
 def main() -> int:
     # Stable Windows identity lets the taskbar associate the window with the
