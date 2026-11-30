@@ -5,6 +5,8 @@ The module deliberately has no dependency on Streamlit or the GUI.
 from __future__ import annotations
 
 import io
+import json
+from pathlib import Path
 from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
@@ -97,6 +99,27 @@ def build_pdf_report(saved: dict) -> bytes:
         target = saved["target"][element]
         final_rows.append([element, f"{target:.4f}", f"{actual:.4f}", f"{actual-target:+.4f}"])
     story.append(_table(final_rows))
+
+    database_path = Path(__file__).resolve().parent / "data" / "aluminium_cast_alloys.json"
+    try:
+        database = json.loads(database_path.read_text(encoding="utf-8"))
+        sources = database.get("data_sources", [])
+    except (OSError, json.JSONDecodeError):
+        sources = []
+    if sources:
+        story += [Spacer(1, 4 * mm), Paragraph("6. Source documents and standards links", styles["Heading2"])]
+        for source in sources:
+            url = source.get("url", "")
+            if not url:
+                continue
+            publisher = escape(str(source.get("publisher", "Reference")))
+            document = escape(str(source.get("document", source.get("source_id", "Source"))))
+            safe_url = escape(str(url))
+            story.append(Paragraph(
+                f'<link href="{safe_url}" color="#075B9A">{publisher} — {document}</link><br/>{safe_url}',
+                note,
+            ))
+
     story += [
         Spacer(1, 4 * mm), Paragraph("Important limitations", styles["Heading2"]),
         Paragraph(
