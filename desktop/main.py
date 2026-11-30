@@ -6,6 +6,7 @@ connection is needed to calculate or export a report.
 """
 from __future__ import annotations
 
+import ctypes
 import json
 import math
 import re
@@ -622,13 +623,24 @@ class MainWindow(QMainWindow):
             #navigation::item:selected { background: #29435f; color: white; }
             #offlineStatus { color: #a9d9bd; font-size: 11px; padding: 12px 4px; }
             #pageTitle { font-size: 25px; font-weight: 750; }
-            #muted { color: #6b7a8d; }
+            #muted { color: #4b5c70; }
+            QLabel { color: #172334; }
+            QLabel#brandSubtitle { color: #c4d1df; }
+            QLabel#warningText { color: #633b08; }
+            QLabel#sourceLink { color: #173b60; }
+            QLabel#sourceLink a { color: #075b9a; font-weight: 600; text-decoration: underline; }
             #statCard, #panel { background: white; border: 1px solid #e1e7ee; border-radius: 12px; }
             #statValue { font-size: 25px; font-weight: 750; color: #173b60; }
             #panelTitle { font-size: 15px; font-weight: 700; }
             #warningText { color: #8a5715; background: #fff5df; border: 1px solid #f0d9a6; border-radius: 7px; padding: 9px; }
-            QTableWidget { background: white; border: 1px solid #dce4ec; gridline-color: #edf0f4; }
-            QHeaderView::section { background: #edf2f7; padding: 8px; border: 0; font-weight: 650; }
+            QTableWidget { background: #ffffff; color: #172334; border: 1px solid #cbd5e1; gridline-color: #dce4ec; selection-background-color: #245b88; selection-color: #ffffff; }
+            QTableWidget::item { color: #172334; padding: 4px; }
+            QTableWidget::item:selected { background: #245b88; color: #ffffff; }
+            QHeaderView::section { background: #e5ebf2; color: #24364b; padding: 8px; border: 0; font-weight: 700; }
+            QComboBox QAbstractItemView { background: #ffffff; color: #172334; selection-background-color: #245b88; selection-color: #ffffff; }
+            QLineEdit, QDoubleSpinBox { color: #172334; selection-background-color: #245b88; selection-color: #ffffff; }
+            QPushButton:disabled { color: #59697b; background: #e2e8f0; border-color: #cbd5e1; }
+            QToolTip { color: #172334; background: #ffffff; border: 1px solid #94a3b8; }
             QPushButton { background: #e6edf4; color: #18334e; border: 1px solid #d0dce7; border-radius: 7px; padding: 8px 12px; font-weight: 600; }
             QPushButton:hover { background: #d8e5f0; }
             QPushButton#primaryButton { background: #1d5b8f; color: white; border: 0; padding: 10px 18px; }
@@ -715,6 +727,25 @@ class MainWindow(QMainWindow):
         source.setWordWrap(True)
         source.setObjectName("warningText")
         layout.addWidget(source)
+
+        links_title = QLabel("Official alloy and standards references")
+        links_title.setObjectName("panelTitle")
+        layout.addWidget(links_title)
+        for source_record in self.database.get("data_sources", []):
+            url = source_record.get("url", "")
+            if not url:
+                continue
+            publisher = source_record.get("publisher", "Reference")
+            document = source_record.get("document", source_record.get("source_id", "Open source"))
+            link = QLabel(
+                f'<a href="{url}">{publisher} — {document}</a><br>'
+                f'<span style="color:#334155">{url}</span>'
+            )
+            link.setOpenExternalLinks(True)
+            link.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+            link.setWordWrap(True)
+            link.setObjectName("sourceLink")
+            layout.addWidget(link)
         return page
 
     def _method_page(self) -> QWidget:
@@ -797,6 +828,15 @@ class MainWindow(QMainWindow):
 
 
 def main() -> int:
+    # Stable Windows identity lets the taskbar associate the window with the
+    # icon embedded in the executable and its shortcuts.
+    if sys.platform == "win32":
+        try:
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+                "PIEAS.DMME.MAlloyCAL"
+            )
+        except (AttributeError, OSError):
+            pass
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
     app.setApplicationVersion(APP_VERSION)
