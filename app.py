@@ -87,7 +87,7 @@ def build_pdf_report(saved):
         ["Casting / supply route", saved.get("casting_route", "Not specified")],
         ["Composition route", saved.get("composition_route", "")],
         ["Calculation basis", saved.get("calculation_basis", "")],
-        ["Required final batch", f'{saved["batch_g"]:.4f} g'],
+        ["Required final batch", f'{saved["batch_g"]:.3f} g'],
     ]
     if saved.get("metal_yield_pct") is not None:
         setup.append(["Measured overall metal yield", f'{saved["metal_yield_pct"]:.4f} %'])
@@ -109,11 +109,11 @@ def build_pdf_report(saved):
             assay.append([material["name"], element, f'{material["composition"].get(element, 0):.6f}'])
     story.append(_report_table(assay))
     story += [Spacer(1, 3*mm), Paragraph("4. Calculated charge sheet", styles["Heading2"])]
-    charges = [["Material", "Charge (g)"], ["Base metal / returns", f'{result["base_metal_g"]:.6f}']]
-    charges.extend([[item["name"], f'{item["g"]:.6f}'] for item in result["master_alloys"]])
-    charges.append(["Total gross charge", f'{result.get("total_charge_g", result["batch_g"]):.6f}'])
+    charges = [["Material", "Charge (g)"], ["Base metal / returns", f'{result["base_metal_g"]:.3f}']]
+    charges.extend([[item["name"], f'{item["g"]:.3f}'] for item in result["master_alloys"]])
+    charges.append(["Total gross charge", f'{result.get("total_charge_g", result["batch_g"]):.3f}'])
     if "final_metal_g" in result:
-        charges.append(["Required recovered metal", f'{result["final_metal_g"]:.6f}'])
+        charges.append(["Required recovered metal", f'{result["final_metal_g"]:.3f}'])
     story.append(_report_table(charges, [100*mm, 70*mm]))
     story += [Spacer(1, 3*mm), Paragraph("5. Calculated final chemistry", styles["Heading2"])]
     final_rows = [["Element", "Target (wt.%)", "Calculated (wt.%)", "Difference (wt.%)"]]
@@ -425,10 +425,10 @@ with calculator_tab:
                 st.success(f"{calculation_basis} calculation completed.")
                 st.markdown("## Charge sheet")
                 charge_rows = [
-                    {"Material": "Base metal / returns", "Charge (g)": round(result["base_metal_g"], 2)}
+                    {"Material": "Base metal / returns", "Charge (g)": round(result["base_metal_g"], 1)}
                 ]
                 charge_rows.extend(
-                    {"Material": item["name"], "Charge (g)": round(item["g"], 2)}
+                    {"Material": item["name"], "Charge (g)": round(item["g"], 1)}
                     for item in result["master_alloys"]
                 )
                 st.dataframe(charge_rows, use_container_width=True, hide_index=True)
