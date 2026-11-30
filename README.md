@@ -8,7 +8,7 @@ M-Alloy-CAL is intended for students, educators and engineers learning or checki
 
 | Version | How to use it | Access |
 |---|---|---|
-| **Web application** | Run M-Alloy-CAL in your browser; requires an internet connection and the hosted Streamlit service. | **[Open the web application](#web-application-link-coming-soon)** |
+| **Web application** | Run M-Alloy-CAL in your browser; requires an internet connection and the hosted Streamlit service. | **Web URL: to be added after deployment** |
 | **Windows desktop application** | Download and install the standalone application. Calculations and local reference data work offline. | **[Download the latest Windows installer](https://github.com/saraawan2588-bit/M-Alloy-CAL/releases/latest)** |
 
 > **Web link:** The hosted Streamlit URL will be added here after deployment. The desktop installer is published through GitHub Releases; if no release is available yet, check back after the first Windows release.
