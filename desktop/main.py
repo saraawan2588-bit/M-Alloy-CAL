@@ -533,7 +533,7 @@ class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
         self.database = load_alloy_database()
-        self.setWindowTitle(f"{APP_NAME} {APP_VERSION} — Aluminium Foundry Edition")
+        self.setWindowTitle(f"{APP_NAME} {APP_VERSION} — Alloy Foundry Edition")
         self.resize(1320, 940)
         self.setMinimumSize(1000, 700)
 
@@ -620,8 +620,8 @@ class MainWindow(QMainWindow):
 
     def _overview_page(self) -> QWidget:
         page, layout = self._page(
-            "Aluminium foundry engineering workspace",
-            "Offline desktop tools for theoretical and measured-process charge calculations."
+            "Alloy foundry engineering workspace",
+            "Offline desktop tools for theoretical and measured-process charge calculations across custom alloy systems."
         )
         cards = QHBoxLayout()
         cards.addWidget(StatCard("REFERENCE GRADES", str(len(self.database["alloys"])), "Starter database"))
@@ -647,7 +647,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(panel)
         warning = QLabel(
             "Engineering notice: this is an initial engineering calculator, not a certified production system. "
-            "The starter grade database is incomplete and is not independently ASTM-verified. "
+            "The starter reference catalogue currently covers selected aluminium casting grades only and is not independently ASTM-verified. "
             "Validate all assays, limits, recoveries and results before any production use."
         )
         warning.setWordWrap(True)
@@ -724,7 +724,7 @@ class MainWindow(QMainWindow):
     def _about_page(self) -> QWidget:
         page, layout = self._page(
             "About M-Alloy-CAL",
-            "An offline-first aluminium casting-alloy charge calculator."
+            "An offline-first, element-based alloy charge calculator. The starter reference catalogue currently focuses on aluminium castings."
         )
         panel = QFrame()
         panel.setObjectName("panel")
@@ -736,6 +736,7 @@ class MainWindow(QMainWindow):
             "Calculation engine: shared root-level calculator.py",
             "Reference data: local JSON file bundled with the application",
             "No web server or internet connection is required for calculations or PDF export.",
+            "Custom composition mode accepts any selected chemical elements; the bundled registered-grade library currently focuses on aluminium castings.",
             "The Streamlit web application is a separate entry point and is not replaced by this desktop app.",
         ):
             label = QLabel(line)
