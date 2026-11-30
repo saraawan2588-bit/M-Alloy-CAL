@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QFont
+from PySide6.QtGui import QFont, QIcon
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDoubleSpinBox, QFileDialog, QFrame,
     QHBoxLayout, QHeaderView, QLabel, QLineEdit, QListWidget,
@@ -153,7 +153,7 @@ class CalculatorPage(QWidget):
         batch_row = QHBoxLayout()
         self.batch_spin = QDoubleSpinBox()
         self.batch_spin.setRange(1.0, 1_000_000_000_000)
-        self.batch_spin.setDecimals(2)
+        self.batch_spin.setDecimals(1)
         self.batch_spin.setSingleStep(1000.0)
         self.batch_spin.setValue(100000.0)
         self.batch_spin.setSuffix(" g")
@@ -519,7 +519,7 @@ class CalculatorPage(QWidget):
         self.result_table.setRowCount(len(charges))
         for row, (name, mass) in enumerate(charges):
             self.result_table.setItem(row, 0, QTableWidgetItem(str(name)))
-            self.result_table.setItem(row, 1, QTableWidgetItem(f"{mass:.4f}"))
+            self.result_table.setItem(row, 1, QTableWidgetItem(f"{mass:,.1f}"))
             self.result_table.setItem(row, 2, QTableWidgetItem(f"{100 * mass / gross:.3f}" if gross else "—"))
         self.chemistry_table.setRowCount(len(saved["elements"]))
         for row, element in enumerate(saved["elements"]):
@@ -529,8 +529,8 @@ class CalculatorPage(QWidget):
                 self.chemistry_table.setItem(row, col, QTableWidgetItem(value))
         final_mass = result.get("final_metal_g", result["batch_g"])
         summary = (
-            f'Final metal required: {final_mass:,.4f} g    |    Gross charge: {gross:,.4f} g    |    '
-            f'Base metal: {result["base_metal_g"]:,.4f} g'
+            f'Final metal required: {final_mass:,.1f} g    |    Gross charge: {gross:,.1f} g    |    '
+            f'Base metal: {result["base_metal_g"]:,.1f} g'
         )
         if saved.get("metal_yield_pct") is not None:
             summary += f'    |    Measured yield: {saved["metal_yield_pct"]:.3f}%'
@@ -565,6 +565,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.database = load_alloy_database()
         self.setWindowTitle(f"{APP_NAME} {APP_VERSION} — Alloy Foundry Edition")
+        self.setWindowIcon(QIcon(str(resource_path("assets/m-alloy-cal.ico"))))
         self.resize(1320, 940)
         self.setMinimumSize(1000, 700)
 
@@ -770,7 +771,7 @@ class MainWindow(QMainWindow):
             "Reference data: local JSON file bundled with the application",
             "No web server or internet connection is required for calculations or PDF export.",
             "Custom composition mode accepts any selected chemical elements; the bundled registered-grade library currently focuses on aluminium castings.",
-            "The Streamlit web application is a separate browser-based edition; its public URL will be added when deployment is complete.",
+            "The Streamlit web application is available at https://m-alloy-cal.streamlit.app/.",
             "Educational project developed by Sara Awan, DMME, PIEAS, Batch 2024–2028. This is the author's academic context, not a claim of formal institutional endorsement.",
             "AI-assisted software-development support: ChatGPT. The engineering concept, requirements and project direction are the author's.",
             "Bug reports: temporarymail09871234@gmail.com",
@@ -790,6 +791,7 @@ def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
     app.setApplicationVersion(APP_VERSION)
+    app.setWindowIcon(QIcon(str(resource_path('assets/m-alloy-cal.ico'))))
     app.setFont(QFont("Segoe UI", 9))
     try:
         window = MainWindow()
