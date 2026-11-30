@@ -93,6 +93,7 @@ class CalculatorPage(QWidget):
         self._building = False
         self._build_ui()
         self._load_grade(0)
+        self._refresh_actual_controls()
 
     def _build_ui(self) -> None:
         outer = QVBoxLayout(self)
@@ -248,10 +249,6 @@ class CalculatorPage(QWidget):
         result_layout.addWidget(self.chemistry_table)
         outer.addWidget(result_panel)
 
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setWidget(QWidget())
-        # The main window owns the page layout; this page is intentionally sized to scroll.
         outer.addStretch(1)
 
     def _on_grade_changed(self, index: int) -> None:
@@ -571,7 +568,10 @@ class MainWindow(QMainWindow):
         self.pages = QStackedWidget()
         self.pages.addWidget(self._overview_page())
         self.calculator_page = CalculatorPage(self.database, self)
-        self.pages.addWidget(self.calculator_page)
+        calculator_scroll = QScrollArea()
+        calculator_scroll.setWidgetResizable(True)
+        calculator_scroll.setWidget(self.calculator_page)
+        self.pages.addWidget(calculator_scroll)
         self.pages.addWidget(self._database_page())
         self.pages.addWidget(self._method_page())
         self.pages.addWidget(self._about_page())
