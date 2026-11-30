@@ -1,0 +1,39 @@
+name: Publish Windows desktop release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install desktop dependencies
+        run: python -m pip install -r requirements-desktop.txt
+      - name: Compile Python sources
+        run: python -m compileall -q calculator.py desktop reporting.py tests
+      - name: Run calculation tests
+        run: python -m unittest discover -s tests -v
+      - name: Build standalone Windows executable
+        run: python -m PyInstaller --clean packaging/m_alloy_cal.spec
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+      - name: Build Windows installer
+        run: '& "${env:ProgramFiles(x86)}\\Inno Setup 6\\ISCC.exe" packaging/windows_installer.iss'
+      - name: Publish installer on GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: installer-output/*.exe
