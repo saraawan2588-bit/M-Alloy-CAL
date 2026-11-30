@@ -303,7 +303,7 @@ class CalculatorPage(QWidget):
         self.element_table.insertRow(row)
         values = [
             symbol,
-            f"{target:.6f}" if target is not None else "",
+            f"{target:.4f}" if target is not None else "",
             f"{base:.6f}" if base is not None else "",
             f"{recovery:.4f}" if recovery is not None else "",
         ]
@@ -525,7 +525,7 @@ class CalculatorPage(QWidget):
         for row, element in enumerate(saved["elements"]):
             target = saved["target"][element]
             achieved = result["achieved_wt_pct"][element]
-            for col, value in enumerate((element, f"{target:.6f}", f"{achieved:.6f}", f"{achieved-target:+.6f}")):
+            for col, value in enumerate((element, f"{target:.6f}", f"{achieved:.4f}", f"{achieved-target:+.4f}")):
                 self.chemistry_table.setItem(row, col, QTableWidgetItem(value))
         final_mass = result.get("final_metal_g", result["batch_g"])
         summary = (
