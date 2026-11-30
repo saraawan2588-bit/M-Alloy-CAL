@@ -26,7 +26,7 @@ M-Alloy-CAL is intended for students, educators and engineers learning or checki
 1. Open the [latest M-Alloy-CAL release](https://github.com/saraawan2588-bit/M-Alloy-CAL/releases/latest).
 2. Download the file named `M-Alloy-CAL-Setup-...-x64.exe`.
 3. Run the installer and follow the on-screen instructions.
-4. Launch **M-Alloy-CAL** from the Start Menu or the optional desktop shortcut.
+4. Launch **M-Alloy-CAL** from the Start Menu or the optional desktop shortcut.\n\nTo uninstall, use **Settings → Apps → Installed apps → M-Alloy-CAL → Uninstall**, or choose **Uninstall M-Alloy-CAL** in the Start Menu.
 
 If Windows displays a SmartScreen warning, it does not automatically mean the application is malicious; it can appear for unsigned or newly distributed applications. Do not bypass a warning unless you have verified that the installer came from this official repository. The initial installer is not code-signed, so Windows may identify its publisher as unknown. A logo or publisher label alone cannot remove SmartScreen warnings.
 
