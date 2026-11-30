@@ -51,7 +51,7 @@ The guided workflow includes a starter set of registered aluminium casting alloy
 
 The calculator's **addition-element selector contains all 118 chemical elements**, including modifiers and microalloying elements such as Sr, Na, Sb, P, B, Ti, Zr and rare-earth elements. The operator selects the elements to balance, then enters target concentration, base-metal assay and supplier-certified master-alloy assays. This does not mean every element is suitable for aluminium foundry use or is available as a master alloy.
 
-The alloy series follow the Aluminum Association cast-alloy designation system. Nine starter grades are currently included. G356.0, 527.0 and 727.0 were added from the January 2025 addendum. This is **not yet a complete catalogue**; additional 1xx.x / 2xx.x / 3xx.x / 4xx.x / 5xx.x / 7xx.x / 8xx.x / 9xx.x grades still need to be researched and verified.
+The alloy series follow the Aluminum Association cast-alloy designation system. Twenty-two starter casting grades are currently included, covering selected 2xx.x, 3xx.x, 4xx.x, 5xx.x and 7xx.x alloys. G356.0, 527.0 and 727.0 were added from the January 2025 addendum; additional 2xx.x and 3xx.x grades were transcribed from the August 2025 Pink Sheets. This is **not yet a complete catalogue**; additional 1xx.x / 2xx.x / 3xx.x / 4xx.x / 5xx.x / 7xx.x / 8xx.x / 9xx.x grades still need to be researched and verified.
 
 ## Run locally
 
