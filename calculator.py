@@ -162,6 +162,8 @@ def calculate_blend_actual(
         raise CalculationError("Measured metal yield must be greater than 0 and at most 100%.")
     if not elements:
         raise CalculationError("At least one controlled element is required.")
+    if len(set(elements)) != len(elements):
+        raise CalculationError("Controlled elements must be unique.")
     if len(master_alloys) < len(elements):
         raise CalculationError(
             "Select at least as many master alloys as controlled elements."
