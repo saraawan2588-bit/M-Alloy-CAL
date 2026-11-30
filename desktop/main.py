@@ -526,7 +526,7 @@ class CalculatorPage(QWidget):
         for row, element in enumerate(saved["elements"]):
             target = saved["target"][element]
             achieved = result["achieved_wt_pct"][element]
-            for col, value in enumerate((element, f"{target:.6f}", f"{achieved:.4f}", f"{achieved-target:+.4f}")):
+            for col, value in enumerate((element, f"{target:.4f}", f"{achieved:.4f}", f"{achieved-target:+.4f}")):
                 self.chemistry_table.setItem(row, col, QTableWidgetItem(value))
         final_mass = result.get("final_metal_g", result["batch_g"])
         summary = (
