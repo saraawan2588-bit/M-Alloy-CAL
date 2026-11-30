@@ -39,111 +39,17 @@
       "document": "Standard Specification for Aluminum-Alloy Die Castings",
       "url": "https://store.astm.org/b0085_b0085m-25.html",
       "note": "Official ASTM catalogue page. Access the applicable edition and verify chemistry and all requirements."
+    },
+    {
+      "source_id": "AA_PINK_ADDENDUM_2025",
+      "publisher": "The Aluminum Association",
+      "document": "Addendum to Pink Sheets — alloys registered since publication of 2018 edition",
+      "revision": "January 7, 2025",
+      "url": "https://www.aluminum.org/sites/default/files/2025-01/Addendum_to_2018%20PINK_Sheets_JANUARY_2025.pdf",
+      "note": "The 2025 addendum is used for the additional G356.0, 527.0 and 727.0 registrations. Verify source footnotes and current product specifications before production use."
     }
   ],
   "alloys": [
-    {
-      "designation": "A356.0",
-      "family": "Al-Si-Mg",
-      "product_form": "Casting",
-      "registered_product_codes": [
-        "S",
-        "P"
-      ],
-      "astm_route_candidates": [
-        "ASTM B26/B26M — Sand casting",
-        "ASTM B108/B108M — Permanent-mold casting"
-      ],
-      "chemistry_source": "AA_PINK_2025",
-      "chemistry_source_page": 4,
-      "chemistry_status": "AA Pink Sheets (August 2025) transcription; ASTM product-standard cross-check pending",
-      "elements": {
-        "Si": {
-          "min": 6.5,
-          "max": 7.5
-        },
-        "Fe": {
-          "min": 0,
-          "max": 0.2
-        },
-        "Cu": {
-          "min": 0,
-          "max": 0.2
-        },
-        "Mn": {
-          "min": 0,
-          "max": 0.1
-        },
-        "Mg": {
-          "min": 0.25,
-          "max": 0.45
-        },
-        "Zn": {
-          "min": 0,
-          "max": 0.1
-        },
-        "Ti": {
-          "min": 0,
-          "max": 0.2
-        }
-      },
-      "other_elements_each_max": 0.05,
-      "other_elements_total_max": 0.15,
-      "aluminium": "Remainder",
-      "notes": "S&P indicates sand and permanent-mold casting in the source table. Minor/trace elements and footnotes must be checked against the source before release.",
-      "series": "3xx.x"
-    },
-    {
-      "designation": "356.0",
-      "family": "Al-Si-Mg",
-      "product_form": "Casting",
-      "registered_product_codes": [
-        "S",
-        "P"
-      ],
-      "astm_route_candidates": [
-        "ASTM B26/B26M — Sand casting",
-        "ASTM B108/B108M — Permanent-mold casting"
-      ],
-      "chemistry_source": "AA_PINK_2025",
-      "chemistry_source_page": 4,
-      "chemistry_status": "AA Pink Sheets (August 2025) transcription; ASTM product-standard cross-check pending",
-      "elements": {
-        "Si": {
-          "min": 6.5,
-          "max": 7.5
-        },
-        "Fe": {
-          "min": 0,
-          "max": 0.6
-        },
-        "Cu": {
-          "min": 0,
-          "max": 0.25
-        },
-        "Mn": {
-          "min": 0,
-          "max": 0.35
-        },
-        "Mg": {
-          "min": 0.2,
-          "max": 0.45
-        },
-        "Zn": {
-          "min": 0,
-          "max": 0.35
-        },
-        "Ti": {
-          "min": 0,
-          "max": 0.25
-        }
-      },
-      "other_elements_each_max": 0.05,
-      "other_elements_total_max": 0.15,
-      "aluminium": "Remainder",
-      "notes": "The source includes a footnote relating Mn to Fe when Fe exceeds 0.45%; check that condition before use.",
-      "series": "3xx.x"
-    },
     {
       "designation": "319.0",
       "family": "Al-Si-Cu",
@@ -200,9 +106,8 @@
       "series": "3xx.x"
     },
     {
-      "designation": "B413.0",
-      "series": "4xx.x",
-      "family": "Al-Si",
+      "designation": "356.0",
+      "family": "Al-Si-Mg",
       "product_form": "Casting",
       "registered_product_codes": [
         "S",
@@ -213,36 +118,32 @@
         "ASTM B108/B108M — Permanent-mold casting"
       ],
       "chemistry_source": "AA_PINK_2025",
-      "chemistry_source_page": 7,
-      "chemistry_status": "AA registered limits transcribed; ASTM edition cross-check pending",
+      "chemistry_source_page": 4,
+      "chemistry_status": "AA Pink Sheets (August 2025) transcription; ASTM product-standard cross-check pending",
       "elements": {
         "Si": {
-          "min": 11,
-          "max": 13
+          "min": 6.5,
+          "max": 7.5
         },
         "Fe": {
           "min": 0,
-          "max": 0.5
+          "max": 0.6
         },
         "Cu": {
           "min": 0,
-          "max": 0.1
+          "max": 0.25
         },
         "Mn": {
           "min": 0,
           "max": 0.35
         },
         "Mg": {
-          "min": 0,
-          "max": 0.05
-        },
-        "Ni": {
-          "min": 0,
-          "max": 0.05
+          "min": 0.2,
+          "max": 0.45
         },
         "Zn": {
           "min": 0,
-          "max": 0.1
+          "max": 0.35
         },
         "Ti": {
           "min": 0,
@@ -250,9 +151,110 @@
         }
       },
       "other_elements_each_max": 0.05,
-      "other_elements_total_max": 0.2,
+      "other_elements_total_max": 0.15,
       "aluminium": "Remainder",
-      "notes": "AA Pink Sheets table lists S&P. Confirm full trace-element notes and the applicable ASTM edition before use."
+      "notes": "The source includes a footnote relating Mn to Fe when Fe exceeds 0.45%; check that condition before use.",
+      "series": "3xx.x"
+    },
+    {
+      "designation": "A356.0",
+      "family": "Al-Si-Mg",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S",
+        "P"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting",
+        "ASTM B108/B108M — Permanent-mold casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 4,
+      "chemistry_status": "AA Pink Sheets (August 2025) transcription; ASTM product-standard cross-check pending",
+      "elements": {
+        "Si": {
+          "min": 6.5,
+          "max": 7.5
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.2
+        },
+        "Cu": {
+          "min": 0,
+          "max": 0.2
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Mg": {
+          "min": 0.25,
+          "max": 0.45
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.2
+        }
+      },
+      "other_elements_each_max": 0.05,
+      "other_elements_total_max": 0.15,
+      "aluminium": "Remainder",
+      "notes": "S&P indicates sand and permanent-mold casting in the source table. Minor/trace elements and footnotes must be checked against the source before release.",
+      "series": "3xx.x"
+    },
+    {
+      "designation": "G356.0",
+      "family": "Al-Si-Mg-Cr",
+      "series": "3xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [],
+      "astm_route_candidates": [],
+      "chemistry_source": "AA_PINK_ADDENDUM_2025",
+      "chemistry_source_page": 1,
+      "chemistry_status": "Transcribed from The Aluminum Association January 2025 Pink Sheets addendum; current ASTM/product-standard cross-check and footnote review pending",
+      "elements": {
+        "Si": {
+          "min": 6.5,
+          "max": 8
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Cu": {
+          "min": 0,
+          "max": 0.25
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.2
+        },
+        "Mg": {
+          "min": 0.15,
+          "max": 0.6
+        },
+        "Cr": {
+          "min": 0.1,
+          "max": 0.3
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.2
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.2
+        }
+      },
+      "other_elements_each_max": 0.05,
+      "other_elements_total_max": 0.15,
+      "aluminium": "Remainder",
+      "notes": "AA January 2025 addendum. Confirm all registration footnotes and whether this grade is suitable for the intended casting route."
     },
     {
       "designation": "443.0",
@@ -310,6 +312,86 @@
       "notes": "The AA row uses maximum limits for the listed alloying/impurity elements. Check the complete table and footnotes for all unlisted elements."
     },
     {
+      "designation": "B413.0",
+      "series": "4xx.x",
+      "family": "Al-Si",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S",
+        "P"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting",
+        "ASTM B108/B108M — Permanent-mold casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 7,
+      "chemistry_status": "AA registered limits transcribed; ASTM edition cross-check pending",
+      "elements": {
+        "Si": {
+          "min": 11,
+          "max": 13
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.5
+        },
+        "Cu": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Mg": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.25
+        }
+      },
+      "other_elements_each_max": 0.05,
+      "other_elements_total_max": 0.2,
+      "aluminium": "Remainder",
+      "notes": "AA Pink Sheets table lists S&P. Confirm full trace-element notes and the applicable ASTM edition before use."
+    },
+    {
+      "designation": "527.0",
+      "family": "Al-Mg-Ce",
+      "series": "5xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [],
+      "astm_route_candidates": [],
+      "chemistry_source": "AA_PINK_ADDENDUM_2025",
+      "chemistry_source_page": 1,
+      "chemistry_status": "Transcribed from The Aluminum Association January 2025 Pink Sheets addendum; current ASTM/product-standard cross-check and footnote review pending",
+      "elements": {
+        "Mg": {
+          "min": 9.5,
+          "max": 10
+        },
+        "Ce": {
+          "min": 7.2,
+          "max": 8.8
+        }
+      },
+      "other_elements_each_max": 0.1,
+      "other_elements_total_max": 0.5,
+      "aluminium": "Remainder",
+      "notes": "AA January 2025 addendum explicitly lists Ce 7.2–8.8 wt.%. Do not confuse Ce with Cr; this is a high-magnesium, cerium-bearing alloy."
+    },
+    {
       "designation": "535.0",
       "series": "5xx.x",
       "family": "Al-Mg",
@@ -361,6 +443,43 @@
       "other_elements_total_max": 0.15,
       "aluminium": "Remainder",
       "notes": "Boron is shown with a 0.005 wt.% maximum. The source row includes Be and a boron note; verify all trace-element and footnote conditions before use."
+    },
+    {
+      "designation": "727.0",
+      "family": "Al-Mg-Zn-Ni-Ce",
+      "series": "7xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [],
+      "astm_route_candidates": [],
+      "chemistry_source": "AA_PINK_ADDENDUM_2025",
+      "chemistry_source_page": 1,
+      "chemistry_status": "Transcribed from The Aluminum Association January 2025 Pink Sheets addendum; current ASTM/product-standard cross-check and footnote review pending",
+      "elements": {
+        "Fe": {
+          "min": 0.25,
+          "max": 0.5
+        },
+        "Mg": {
+          "min": 2.3,
+          "max": 2.7
+        },
+        "Ni": {
+          "min": 0.6,
+          "max": 0.7
+        },
+        "Zn": {
+          "min": 5.7,
+          "max": 6
+        },
+        "Ce": {
+          "min": 3.5,
+          "max": 4
+        }
+      },
+      "other_elements_each_max": 0.1,
+      "other_elements_total_max": 0.5,
+      "aluminium": "Remainder",
+      "notes": "AA January 2025 addendum explicitly lists Ce 3.5–4.0 wt.%. Check registration footnotes and current applicable product specification."
     }
   ],
   "series_reference": {
