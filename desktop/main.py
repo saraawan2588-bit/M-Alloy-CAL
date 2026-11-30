@@ -160,9 +160,9 @@ class CalculatorPage(QWidget):
         batch_row.addWidget(QLabel("Required final metal batch"))
         batch_row.addWidget(self.batch_spin)
         self.yield_spin = QDoubleSpinBox()
-        self.yield_spin.setRange(0.001, 100.0)
+        self.yield_spin.setRange(0.0, 100.0)
         self.yield_spin.setDecimals(3)
-        self.yield_spin.setValue(95.0)
+        self.yield_spin.setValue(0.0)
         self.yield_spin.setSuffix(" %")
         batch_row.addSpacing(20)
         batch_row.addWidget(QLabel("Measured overall metal yield"))
@@ -287,21 +287,26 @@ class CalculatorPage(QWidget):
             for symbol in defaults:
                 limits = grade_elements[symbol]
                 midpoint = (float(limits["min"]) + float(limits["max"])) / 2
-                self._append_element(symbol, midpoint, 0.0, 100.0)
+                self._append_element(symbol, midpoint, None, None)
         else:
             self.element_table.setRowCount(0)
-            self._append_element("Si", 7.0, 0.0, 100.0)
-            self._append_element("Mg", 0.35, 0.0, 100.0)
+            self._append_element("Si", None, None, None)
+            self._append_element("Mg", None, None, None)
         self._rebuild_master_columns()
         self._building = False
         self._refresh_grade_notice()
         self.last_saved = None
         self.export_button.setEnabled(False)
 
-    def _append_element(self, symbol: str, target: float, base: float, recovery: float) -> None:
+    def _append_element(self, symbol: str, target: float | None, base: float | None, recovery: float | None) -> None:
         row = self.element_table.rowCount()
         self.element_table.insertRow(row)
-        values = [symbol, f"{target:.6f}", f"{base:.6f}", f"{recovery:.4f}"]
+        values = [
+            symbol,
+            f"{target:.6f}" if target is not None else "",
+            f"{base:.6f}" if base is not None else "",
+            f"{recovery:.4f}" if recovery is not None else "",
+        ]
         for column, value in enumerate(values):
             item = QTableWidgetItem(value)
             if column == 0:
@@ -319,7 +324,7 @@ class CalculatorPage(QWidget):
         if any(self.element_table.item(row, 0).text() == symbol for row in range(self.element_table.rowCount())):
             QMessageBox.information(self, "Already selected", f"{symbol} is already in the controlled-element list.")
             return
-        self._append_element(symbol, 0.0, 0.0, 100.0)
+        self._append_element(symbol, None, None, None)
         self._rebuild_master_columns()
         self.last_saved = None
         self.export_button.setEnabled(False)
@@ -343,7 +348,7 @@ class CalculatorPage(QWidget):
                 "name": self.master_table.item(row, 0).text() if self.master_table.item(row, 0) else f"Master alloy {row + 1}",
                 **{
                     element: self.master_table.item(row, col + 1).text()
-                    if self.master_table.item(row, col + 1) else "0"
+                    if self.master_table.item(row, col + 1) else ""
                     for col, element in enumerate(
                         [self.master_table.horizontalHeaderItem(c).text() for c in range(1, self.master_table.columnCount())]
                     )
@@ -357,7 +362,7 @@ class CalculatorPage(QWidget):
             name = old_rows[row]["name"] if row < len(old_rows) else f"Master alloy {row + 1}"
             self.master_table.setItem(row, 0, QTableWidgetItem(name))
             for col, element in enumerate(elements, 1):
-                old_value = old_rows[row].get(element, "0") if row < len(old_rows) else "0"
+                old_value = old_rows[row].get(element, "") if row < len(old_rows) else ""
                 self.master_table.setItem(row, col, QTableWidgetItem(old_value))
         self.master_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
 
@@ -367,7 +372,7 @@ class CalculatorPage(QWidget):
         self.master_table.insertRow(row)
         self.master_table.setItem(row, 0, QTableWidgetItem(f"Master alloy {row + 1}"))
         for col in range(1, self.master_table.columnCount()):
-            self.master_table.setItem(row, col, QTableWidgetItem("0"))
+            self.master_table.setItem(row, col, QTableWidgetItem(""))
 
     def _remove_master(self) -> None:
         self._invalidate_result()
@@ -419,7 +424,10 @@ class CalculatorPage(QWidget):
             elements.append(symbol)
             target[symbol] = number_from_cell(self.element_table, row, 1, f"{symbol} target")
             base[symbol] = number_from_cell(self.element_table, row, 2, f"{symbol} base assay")
-            recoveries[symbol] = number_from_cell(self.element_table, row, 3, f"{symbol} recovery")
+            if self.basis_combo.currentIndex() == 1:
+                recoveries[symbol] = number_from_cell(self.element_table, row, 3, f"{symbol} measured recovery")
+            else:
+                recoveries[symbol] = 0.0
             for label, value in (("target", target[symbol]), ("base assay", base[symbol])):
                 if not 0 <= value <= 100:
                     raise ValueError(f"{symbol} {label} must be between 0 and 100 wt.%.")
