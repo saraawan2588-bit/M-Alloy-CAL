@@ -104,7 +104,7 @@ class CalculatorPage(QWidget):
         heading.setObjectName("pageTitle")
         intro = QLabel(
             "Build a multi-element charge from base metal and supplier-assayed master alloys. "
-            "All compositions are entered in wt.% and all masses are in kg."
+            "All compositions are entered in wt.% and all masses are in g."
         )
         intro.setWordWrap(True)
         intro.setObjectName("muted")
@@ -152,11 +152,11 @@ class CalculatorPage(QWidget):
 
         batch_row = QHBoxLayout()
         self.batch_spin = QDoubleSpinBox()
-        self.batch_spin.setRange(0.001, 1_000_000_000)
-        self.batch_spin.setDecimals(3)
-        self.batch_spin.setSingleStep(5.0)
-        self.batch_spin.setValue(100.0)
-        self.batch_spin.setSuffix(" kg")
+        self.batch_spin.setRange(1.0, 1_000_000_000_000)
+        self.batch_spin.setDecimals(2)
+        self.batch_spin.setSingleStep(1000.0)
+        self.batch_spin.setValue(100000.0)
+        self.batch_spin.setSuffix(" g")
         batch_row.addWidget(QLabel("Required final metal batch"))
         batch_row.addWidget(self.batch_spin)
         self.yield_spin = QDoubleSpinBox()
@@ -247,7 +247,7 @@ class CalculatorPage(QWidget):
         self.result_summary.setWordWrap(True)
         result_layout.addWidget(self.result_summary)
         self.result_table = QTableWidget(0, 3)
-        self.result_table.setHorizontalHeaderLabels(["Charge material", "Mass (kg)", "Share of gross charge (%)"])
+        self.result_table.setHorizontalHeaderLabels(["Charge material", "Mass (g)", "Share of gross charge (%)"])
         self.result_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.result_table.setMinimumHeight(115)
         result_layout.addWidget(self.result_table)
@@ -491,7 +491,7 @@ class CalculatorPage(QWidget):
                 basis = "actual_process_adjusted"
             alloy = self.grade_combo.currentData()
             self.last_saved = {
-                **inputs, "result": result, "batch_kg": batch,
+                **inputs, "result": result, "batch_g": batch,
                 "calculation_basis": basis,
                 "composition_route": self.composition_mode.currentText(),
                 "alloy_designation": alloy.get("designation", "Custom / unlisted") if alloy else "Custom / unlisted",
@@ -512,9 +512,9 @@ class CalculatorPage(QWidget):
 
     def _display_result(self, saved: dict[str, Any]) -> None:
         result = saved["result"]
-        gross = float(result.get("total_charge_kg", result["batch_kg"]))
-        charges = [("Base metal / returns", result["base_metal_kg"])] + [
-            (item["name"], item["kg"]) for item in result["master_alloys"]
+        gross = float(result.get("total_charge_g", result["batch_g"]))
+        charges = [("Base metal / returns", result["base_metal_g"])] + [
+            (item["name"], item["g"]) for item in result["master_alloys"]
         ]
         self.result_table.setRowCount(len(charges))
         for row, (name, mass) in enumerate(charges):
@@ -527,10 +527,10 @@ class CalculatorPage(QWidget):
             achieved = result["achieved_wt_pct"][element]
             for col, value in enumerate((element, f"{target:.6f}", f"{achieved:.6f}", f"{achieved-target:+.6f}")):
                 self.chemistry_table.setItem(row, col, QTableWidgetItem(value))
-        final_mass = result.get("final_metal_kg", result["batch_kg"])
+        final_mass = result.get("final_metal_g", result["batch_g"])
         summary = (
-            f'Final metal required: {final_mass:,.4f} kg    |    Gross charge: {gross:,.4f} kg    |    '
-            f'Base metal: {result["base_metal_kg"]:,.4f} kg'
+            f'Final metal required: {final_mass:,.4f} g    |    Gross charge: {gross:,.4f} g    |    '
+            f'Base metal: {result["base_metal_g"]:,.4f} g'
         )
         if saved.get("metal_yield_pct") is not None:
             summary += f'    |    Measured yield: {saved["metal_yield_pct"]:.3f}%'
@@ -612,27 +612,27 @@ class MainWindow(QMainWindow):
         self.navigation.currentRowChanged.connect(self.pages.setCurrentIndex)
 
         self.setStyleSheet("""
-            QMainWindow, QWidget { background: #f4f6f9; color: #172334; }
-            #sidebar { background: #142235; }
+            QMainWindow, QWidget { bacground: #f4f6f9; color: #172334; }
+            #sidebar { bacground: #142235; }
             #brand { color: white; font-size: 21px; font-weight: 800; letter-spacing: 1px; }
             #brandSubtitle { color: #91a5bc; font-size: 9px; letter-spacing: 2px; }
-            #navigation { background: transparent; border: 0; color: #c6d2df; }
+            #navigation { bacground: transparent; border: 0; color: #c6d2df; }
             #navigation::item { padding: 13px 12px; border-radius: 7px; margin: 3px 0; }
-            #navigation::item:selected { background: #29435f; color: white; }
+            #navigation::item:selected { bacground: #29435f; color: white; }
             #offlineStatus { color: #a9d9bd; font-size: 11px; padding: 12px 4px; }
             #pageTitle { font-size: 25px; font-weight: 750; }
             #muted { color: #6b7a8d; }
-            #statCard, #panel { background: white; border: 1px solid #e1e7ee; border-radius: 12px; }
+            #statCard, #panel { bacground: white; border: 1px solid #e1e7ee; border-radius: 12px; }
             #statValue { font-size: 25px; font-weight: 750; color: #173b60; }
             #panelTitle { font-size: 15px; font-weight: 700; }
-            #warningText { color: #8a5715; background: #fff5df; border: 1px solid #f0d9a6; border-radius: 7px; padding: 9px; }
-            QTableWidget { background: white; border: 1px solid #dce4ec; gridline-color: #edf0f4; }
-            QHeaderView::section { background: #edf2f7; padding: 8px; border: 0; font-weight: 650; }
-            QPushButton { background: #e6edf4; color: #18334e; border: 1px solid #d0dce7; border-radius: 7px; padding: 8px 12px; font-weight: 600; }
-            QPushButton:hover { background: #d8e5f0; }
-            QPushButton#primaryButton { background: #1d5b8f; color: white; border: 0; padding: 10px 18px; }
-            QPushButton#primaryButton:hover { background: #174a75; }
-            QComboBox, QDoubleSpinBox, QLineEdit { background: white; border: 1px solid #cbd6e1; border-radius: 5px; padding: 6px; }
+            #warningText { color: #8a5715; bacground: #fff5df; border: 1px solid #f0d9a6; border-radius: 7px; padding: 9px; }
+            QTableWidget { bacground: white; border: 1px solid #dce4ec; gridline-color: #edf0f4; }
+            QHeaderView::section { bacground: #edf2f7; padding: 8px; border: 0; font-weight: 650; }
+            QPushButton { bacground: #e6edf4; color: #18334e; border: 1px solid #d0dce7; border-radius: 7px; padding: 8px 12px; font-weight: 600; }
+            QPushButton:hover { bacground: #d8e5f0; }
+            QPushButton#primaryButton { bacground: #1d5b8f; color: white; border: 0; padding: 10px 18px; }
+            QPushButton#primaryButton:hover { bacground: #174a75; }
+            QComboBox, QDoubleSpinBox, QLineEdit { bacground: white; border: 1px solid #cbd6e1; border-radius: 5px; padding: 6px; }
         """)
 
     def _page(self, title: str, description: str) -> tuple[QWidget, QVBoxLayout]:
