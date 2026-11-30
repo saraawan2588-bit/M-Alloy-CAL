@@ -124,11 +124,13 @@ class CalculatorPage(QWidget):
                 alloy,
             )
         self.grade_combo.currentIndexChanged.connect(self._on_grade_changed)
+        self.grade_combo.currentIndexChanged.connect(self._invalidate_result)
         top.addWidget(QLabel("Reference grade"))
         top.addWidget(self.grade_combo, 2)
 
         self.route_combo = QComboBox()
         self.route_combo.addItem("Not specified")
+        self.route_combo.currentTextChanged.connect(self._invalidate_result)
         top.addWidget(QLabel("Product route"))
         top.addWidget(self.route_combo, 2)
         setup_layout.addLayout(top)
@@ -137,9 +139,11 @@ class CalculatorPage(QWidget):
         self.composition_mode = QComboBox()
         self.composition_mode.addItems(["Registered grade target", "Custom / modified target"])
         self.composition_mode.currentIndexChanged.connect(self._refresh_grade_notice)
+        self.composition_mode.currentIndexChanged.connect(self._invalidate_result)
         self.basis_combo = QComboBox()
         self.basis_combo.addItems(["Ideal theoretical", "Actual process-adjusted"])
         self.basis_combo.currentIndexChanged.connect(self._refresh_actual_controls)
+        self.basis_combo.currentIndexChanged.connect(self._invalidate_result)
         mode_row.addWidget(QLabel("Composition mode"))
         mode_row.addWidget(self.composition_mode, 2)
         mode_row.addWidget(QLabel("Calculation basis"))
@@ -163,6 +167,8 @@ class CalculatorPage(QWidget):
         batch_row.addSpacing(20)
         batch_row.addWidget(QLabel("Measured overall metal yield"))
         batch_row.addWidget(self.yield_spin)
+        self.batch_spin.valueChanged.connect(self._invalidate_result)
+        self.yield_spin.valueChanged.connect(self._invalidate_result)
         setup_layout.addLayout(batch_row)
         self.actual_note = QLabel(
             "Actual mode uses measured overall metal yield and a separate recovery value for each "
@@ -195,6 +201,7 @@ class CalculatorPage(QWidget):
         )
         self.element_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.element_table.setMinimumHeight(150)
+        self.element_table.itemChanged.connect(self._invalidate_result)
         outer.addWidget(self.element_table)
 
         master_title = QHBoxLayout()
@@ -212,6 +219,7 @@ class CalculatorPage(QWidget):
         self.master_table.setHorizontalHeaderLabels(["Material name", "Assay (wt.%)"])
         self.master_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.master_table.setMinimumHeight(155)
+        self.master_table.itemChanged.connect(self._invalidate_result)
         outer.addWidget(self.master_table)
 
         actions = QHBoxLayout()
@@ -250,6 +258,11 @@ class CalculatorPage(QWidget):
         outer.addWidget(result_panel)
 
         outer.addStretch(1)
+
+    def _invalidate_result(self, *_args: Any) -> None:
+        """Prevent exporting a stale result after any input has changed."""
+        self.last_saved = None
+        self.export_button.setEnabled(False)
 
     def _on_grade_changed(self, index: int) -> None:
         if self._building:
@@ -349,6 +362,7 @@ class CalculatorPage(QWidget):
         self.master_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
 
     def _add_master(self) -> None:
+        self._invalidate_result()
         row = self.master_table.rowCount()
         self.master_table.insertRow(row)
         self.master_table.setItem(row, 0, QTableWidgetItem(f"Master alloy {row + 1}"))
@@ -356,6 +370,7 @@ class CalculatorPage(QWidget):
             self.master_table.setItem(row, col, QTableWidgetItem("0"))
 
     def _remove_master(self) -> None:
+        self._invalidate_result()
         rows = sorted({index.row() for index in self.master_table.selectedIndexes()}, reverse=True)
         for row in rows:
             self.master_table.removeRow(row)
