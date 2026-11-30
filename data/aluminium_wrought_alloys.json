@@ -1,0 +1,481 @@
+{
+  "database_title": "M-Alloy-CAL Wrought Aluminium Alloy Reference Database",
+  "database_version": "1.0.0",
+  "status": "curated_industry_starter_database_verify_against_current_standard_before_production",
+  "composition_unit": "wt.%",
+  "data_sources": [
+    {
+      "source_id": "AA_TEAL_2025",
+      "publisher": "The Aluminum Association",
+      "document": "International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets)",
+      "url": "https://www.aluminum.org/sites/default/files/2025-10/Teal%20Sheets%202025.pdf"
+    },
+    {
+      "source_id": "PAKISTAN_MARKET",
+      "publisher": "Pakistan aluminium supplier listings",
+      "document": "Publicly listed alloy grades available to Pakistani buyers",
+      "url": "https://chmetalhouse.com.pk/aluminum.html"
+    }
+  ],
+  "alloys": [
+    {
+      "designation": "1050",
+      "family": "Al-Fe-Si",
+      "series": "1xxx",
+      "product_form": "Wrought",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.25
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.4
+        },
+        "Cu": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Mg": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Cr": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.05
+        }
+      },
+      "aluminium": "Remainder",
+      "cost_tier": "Economy",
+      "temper_examples": "O, H14, H18",
+      "typical_applications": "Foil, sheet, electrical and cookware stock",
+      "chemistry_source": "AA_TEAL_2025",
+      "chemistry_status": "Screening maxima only; confirm complete chemistry limits, trace elements and product-form requirements against the current official Teal Sheets and applicable ASTM/EN specification before production.",
+      "cost_basis": "Qualitative relative material-cost tier, not a live Pakistani market quotation."
+    },
+    {
+      "designation": "1100",
+      "family": "Al-Fe-Si-Cu",
+      "series": "1xxx",
+      "product_form": "Wrought",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.95
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Cu": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Mg": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Cr": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.05
+        }
+      },
+      "aluminium": "Remainder",
+      "cost_tier": "Economy",
+      "temper_examples": "O, H14, H18",
+      "typical_applications": "General sheet, spun parts, utensils and chemical equipment",
+      "chemistry_source": "AA_TEAL_2025",
+      "chemistry_status": "Screening maxima only; confirm complete chemistry limits, trace elements and product-form requirements against the current official Teal Sheets and applicable ASTM/EN specification before production.",
+      "cost_basis": "Qualitative relative material-cost tier, not a live Pakistani market quotation."
+    },
+    {
+      "designation": "3003",
+      "family": "Al-Mn-Cu",
+      "series": "3xxx",
+      "product_form": "Wrought",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.6
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.7
+        },
+        "Cu": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Mn": {
+          "min": 0,
+          "max": 1
+        },
+        "Mg": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Cr": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.05
+        }
+      },
+      "aluminium": "Remainder",
+      "cost_tier": "Economy",
+      "temper_examples": "O, H14, H24",
+      "typical_applications": "Cookware, sheet fabrication, roofing and heat exchangers",
+      "chemistry_source": "AA_TEAL_2025",
+      "chemistry_status": "Screening maxima only; confirm complete chemistry limits, trace elements and product-form requirements against the current official Teal Sheets and applicable ASTM/EN specification before production.",
+      "cost_basis": "Qualitative relative material-cost tier, not a live Pakistani market quotation."
+    },
+    {
+      "designation": "5052",
+      "family": "Al-Mg-Cr",
+      "series": "5xxx",
+      "product_form": "Wrought",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.25
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.4
+        },
+        "Cu": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Mg": {
+          "min": 0,
+          "max": 2.8
+        },
+        "Cr": {
+          "min": 0,
+          "max": 0.25
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.05
+        }
+      },
+      "aluminium": "Remainder",
+      "cost_tier": "Standard",
+      "temper_examples": "O, H32, H34",
+      "typical_applications": "Sheet fabrication, tanks, transport and corrosion-resistant parts",
+      "chemistry_source": "AA_TEAL_2025",
+      "chemistry_status": "Screening maxima only; confirm complete chemistry limits, trace elements and product-form requirements against the current official Teal Sheets and applicable ASTM/EN specification before production.",
+      "cost_basis": "Qualitative relative material-cost tier, not a live Pakistani market quotation."
+    },
+    {
+      "designation": "6061",
+      "family": "Al-Mg-Si-Cu",
+      "series": "6xxx",
+      "product_form": "Wrought",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.8
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.7
+        },
+        "Cu": {
+          "min": 0,
+          "max": 0.4
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.15
+        },
+        "Mg": {
+          "min": 0,
+          "max": 1.2
+        },
+        "Cr": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.25
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.15
+        }
+      },
+      "aluminium": "Remainder",
+      "cost_tier": "Standard",
+      "temper_examples": "T4, T6, T651",
+      "typical_applications": "Structural fabrication, machining, industrial frames and transport",
+      "chemistry_source": "AA_TEAL_2025",
+      "chemistry_status": "Screening maxima only; confirm complete chemistry limits, trace elements and product-form requirements against the current official Teal Sheets and applicable ASTM/EN specification before production.",
+      "cost_basis": "Qualitative relative material-cost tier, not a live Pakistani market quotation."
+    },
+    {
+      "designation": "6063",
+      "family": "Al-Mg-Si",
+      "series": "6xxx",
+      "product_form": "Wrought",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.6
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Cu": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Mg": {
+          "min": 0,
+          "max": 0.9
+        },
+        "Cr": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.1
+        }
+      },
+      "aluminium": "Remainder",
+      "cost_tier": "Economy",
+      "temper_examples": "T5, T6",
+      "typical_applications": "Architectural extrusions, windows, doors and profiles",
+      "chemistry_source": "AA_TEAL_2025",
+      "chemistry_status": "Screening maxima only; confirm complete chemistry limits, trace elements and product-form requirements against the current official Teal Sheets and applicable ASTM/EN specification before production.",
+      "cost_basis": "Qualitative relative material-cost tier, not a live Pakistani market quotation."
+    },
+    {
+      "designation": "6082",
+      "family": "Al-Mg-Si-Mn",
+      "series": "6xxx",
+      "product_form": "Wrought",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 1.3
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.5
+        },
+        "Cu": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Mn": {
+          "min": 0,
+          "max": 1
+        },
+        "Mg": {
+          "min": 0,
+          "max": 1.2
+        },
+        "Cr": {
+          "min": 0,
+          "max": 0.25
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.2
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.1
+        }
+      },
+      "aluminium": "Remainder",
+      "cost_tier": "Standard",
+      "temper_examples": "T6, T651",
+      "typical_applications": "Higher-strength structural sections, transport and machinery",
+      "chemistry_source": "AA_TEAL_2025",
+      "chemistry_status": "Screening maxima only; confirm complete chemistry limits, trace elements and product-form requirements against the current official Teal Sheets and applicable ASTM/EN specification before production.",
+      "cost_basis": "Qualitative relative material-cost tier, not a live Pakistani market quotation."
+    },
+    {
+      "designation": "2024",
+      "family": "Al-Cu-Mg-Mn",
+      "series": "2xxx",
+      "product_form": "Wrought",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.5
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.5
+        },
+        "Cu": {
+          "min": 0,
+          "max": 4.9
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.9
+        },
+        "Mg": {
+          "min": 0,
+          "max": 1.8
+        },
+        "Cr": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.25
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.15
+        }
+      },
+      "aluminium": "Remainder",
+      "cost_tier": "Premium",
+      "temper_examples": "T3, T4, T351",
+      "typical_applications": "Aircraft structures, high-strength plate and aerospace components",
+      "chemistry_source": "AA_TEAL_2025",
+      "chemistry_status": "Screening maxima only; confirm complete chemistry limits, trace elements and product-form requirements against the current official Teal Sheets and applicable ASTM/EN specification before production.",
+      "cost_basis": "Qualitative relative material-cost tier, not a live Pakistani market quotation."
+    },
+    {
+      "designation": "7075",
+      "family": "Al-Zn-Mg-Cu-Cr",
+      "series": "7xxx",
+      "product_form": "Wrought",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.4
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.5
+        },
+        "Cu": {
+          "min": 0,
+          "max": 2
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.3
+        },
+        "Mg": {
+          "min": 0,
+          "max": 2.9
+        },
+        "Cr": {
+          "min": 0,
+          "max": 0.28
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 5.6
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.2
+        }
+      },
+      "aluminium": "Remainder",
+      "cost_tier": "Premium",
+      "temper_examples": "T6, T651, T73",
+      "typical_applications": "Aerospace structures, high-strength machined parts and tooling",
+      "chemistry_source": "AA_TEAL_2025",
+      "chemistry_status": "Screening maxima only; confirm complete chemistry limits, trace elements and product-form requirements against the current official Teal Sheets and applicable ASTM/EN specification before production.",
+      "cost_basis": "Qualitative relative material-cost tier, not a live Pakistani market quotation."
+    }
+  ]
+}

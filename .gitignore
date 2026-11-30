@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local virtual environments
+.venv/
+.venv-*/
+venv/
+
+# Desktop build outputs
+build/
+dist/
+installer-output/
+
+# Generated icon build asset
+build-assets/

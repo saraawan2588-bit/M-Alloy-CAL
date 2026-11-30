@@ -1,0 +1,52 @@
+name: Desktop build and tests
+
+on:
+  push:
+    branches: [desktop-conversion]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: desktop-conversion
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install desktop dependencies
+        run: python -m pip install -r requirements-desktop.txt
+      - name: Compile Python sources
+        run: python -m compileall -q calculator.py desktop reporting.py tests
+      - name: Run calculation tests
+        run: python -m unittest discover -s tests -v
+      - name: Prepare application icon
+        run: python packaging/prepare_icon.py
+      - name: Build standalone Windows executable
+        run: python -m PyInstaller --clean packaging/m_alloy_cal.spec
+      - name: Verify executable exists
+        run: |
+          if (!(Test-Path "dist/M-Alloy-CAL.exe")) { throw "PyInstaller did not produce dist/M-Alloy-CAL.exe" }
+      - name: Upload standalone executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: M-Alloy-CAL-Portable-Windows-x64
+          path: dist/M-Alloy-CAL.exe
+          if-no-files-found: error
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+      - name: Build Windows installer
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" packaging/windows_installer.iss'
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: M-Alloy-CAL-Installer-Windows-x64
+          path: installer-output/*.exe
+          if-no-files-found: error
