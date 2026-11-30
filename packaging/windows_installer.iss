@@ -1,7 +1,7 @@
 ; Inno Setup 6 script for a per-user Windows installer.
 ; Build after PyInstaller has created dist\M-Alloy-CAL.exe.
 #define MyAppName "M-Alloy-CAL"
-#define MyAppVersion "0.2.0"
+#define MyAppVersion "0.3.0"
 #define MyAppPublisher "Sara Awan"
 #define MyAppExeName "M-Alloy-CAL.exe"
 
