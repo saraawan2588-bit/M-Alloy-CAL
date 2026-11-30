@@ -168,6 +168,15 @@ st.markdown(
 )
 st.markdown('<p class="intro-copy" style="text-align:center">A practical charge-planning workspace for aluminium foundry operations.</p>', unsafe_allow_html=True)
 
+# Direct download for the standalone Windows desktop application.
+st.link_button(
+    "⬇️ Download M-Alloy-CAL for Windows",
+    "https://github.com/saraawan2588-bit/M-Alloy-CAL/releases/download/v0.3.0/M-Alloy-CAL-Setup-0.3.0-x64.exe",
+    type="primary",
+    use_container_width=True,
+)
+st.caption("Windows 10/11 · 64-bit · Desktop installer · Also available as a portable ZIP in the GitHub release.")
+
 st.warning(
     "Prototype / educational use only. The alloy-grade chemistry records are transcribed from "
     "The Aluminum Association Pink Sheets (August 2025), not certified against the applicable ASTM edition. "
