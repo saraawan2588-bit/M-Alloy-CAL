@@ -625,14 +625,14 @@ class MainWindow(QMainWindow):
             #pageTitle { font-size: 25px; font-weight: 750; }
             #muted { color: #4b5c70; }
             #aboutHero { background: #173b60; border: 1px solid #244f78; border-radius: 14px; }
-            #aboutBrand { color: #ffffff; font-size: 25px; font-weight: 800; letter-spacing: 2px; }
-            #aboutSubtitle { color: #d5e5f3; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
-            #aboutVersion { color: #ffffff; font-size: 12px; }
-            #aboutKey { color: #40546a; font-weight: 700; }
-            #aboutValue { color: #172334; }
-            #aboutLink { color: #075b9a; font-weight: 700; text-decoration: underline; }
+            QLabel#aboutBrand { background: transparent; color: #ffffff; font-size: 25px; font-weight: 800; letter-spacing: 2px; }
+            QLabel#aboutSubtitle { background: transparent; color: #d5e5f3; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
+            QLabel#aboutVersion { background: transparent; color: #ffffff; font-size: 12px; }
+            QLabel#aboutKey { background: transparent; color: #40546a; font-weight: 700; }
+            QLabel#aboutValue { background: transparent; color: #172334; }
+            QLabel#aboutLink { background: transparent; color: #075b9a; font-weight: 700; text-decoration: underline; }
             #aboutLink:hover { color: #0b76bf; }
-            QLabel { color: #172334; }
+            QLabel { background: transparent; color: #172334; }
             QLabel#brandSubtitle { color: #c4d1df; }
             QLabel#warningText { color: #633b08; }
             QLabel#sourceLink { color: #173b60; }
@@ -806,6 +806,7 @@ class MainWindow(QMainWindow):
             "An offline-first engineering tool for alloy charge calculations, technical learning and review."
         )
         layout.setSpacing(14)
+        layout.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
 
         hero = QFrame()
         hero.setObjectName("aboutHero")
@@ -890,7 +891,12 @@ class MainWindow(QMainWindow):
         disclaimer.setWordWrap(True)
         layout.addWidget(disclaimer)
         layout.addStretch(1)
-        return page
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll.setWidget(page)
+        return scroll
 
 def main() -> int:
     # Stable Windows identity lets the taskbar associate the window with the
