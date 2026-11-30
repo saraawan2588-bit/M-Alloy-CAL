@@ -1,6 +1,46 @@
 # M-Alloy-CAL
 
-A browser-based master-alloy and charge calculator built with Python and Streamlit.
+**A free educational alloy charge-calculation project** with two ways to use it: a browser-based Streamlit application and a downloadable native Windows desktop application.
+
+M-Alloy-CAL is intended for students, educators and engineers learning or checking alloy charge calculations. It is an educational engineering tool, not a certified production-control system. Always validate source data, assumptions and results with qualified metallurgical personnel.
+
+## Choose your version
+
+| Version | How to use it | Access |
+|---|---|---|
+| **Web application** | Run M-Alloy-CAL in your browser; requires an internet connection and the hosted Streamlit service. | **[Open the web application](#web-application-link-coming-soon)** |
+| **Windows desktop application** | Download and install the standalone application. Calculations and local reference data work offline. | **[Download the latest Windows installer](https://github.com/saraawan2588-bit/M-Alloy-CAL/releases/latest)** |
+
+> **Web link:** The hosted Streamlit URL will be added here after deployment. The desktop installer is published through GitHub Releases; if no release is available yet, check back after the first Windows release.
+
+### Windows desktop requirements
+
+- Windows 11 or Windows 10, 64-bit (x64).
+- Internet access is needed to download the installer and check for releases; it is not required for local calculations or PDF export after installation.
+- No separate Python installation is required for the packaged installer.
+- Windows 7 is **not supported** by the current PySide6/Qt 6 desktop build.
+- Windows 10/11 are the intended targets; compatibility should be confirmed on a clean machine before relying on the application for important work.
+
+### Installation
+
+1. Open the [latest M-Alloy-CAL release](https://github.com/saraawan2588-bit/M-Alloy-CAL/releases/latest).
+2. Download the file named `M-Alloy-CAL-Setup-...-x64.exe`.
+3. Run the installer and follow the on-screen instructions.
+4. Launch **M-Alloy-CAL** from the Start Menu or the optional desktop shortcut.
+
+If Windows displays a SmartScreen warning, it does not automatically mean the application is malicious; it can appear for unsigned or newly distributed applications. Do not bypass a warning unless you have verified that the installer came from this official repository. The initial installer is not code-signed, so Windows may identify its publisher as unknown. A logo or publisher label alone cannot remove SmartScreen warnings.
+
+### Project and contact
+
+- **Project developer:** Sara Awan
+- **Academic context:** Department of Materials and Metallurgy Engineering (DMME), Pakistan Institute of Engineering and Applied Sciences (PIEAS), Batch 2024–2028. This identifies the project author's academic context and does not imply formal institutional endorsement.
+- **AI-assisted development:** ChatGPT was used as a software-development assistant; the engineering concept, requirements and project direction are the author's.
+- **Bug reports:** [temporarymail09871234@gmail.com](mailto:temporarymail09871234@gmail.com)
+- **Professional enquiries and feedback:** [sara.amara2588@gmail.com](mailto:sara.amara2588@gmail.com)
+- **macOS interest:** If you would like a Mac version, please send feedback to the professional email above.
+
+The project currently has no automatic crash-reporting or telemetry service. Bug reports are sent manually by email.
+
 
 ## Current prototype
 
@@ -41,7 +81,7 @@ python -m unittest discover -s tests -v
 
 ## Operator guidance and warnings
 
-The application contains four tabs: Charge calculator, Frequently asked questions, Warnings, and Calculation audit. The interface uses a right-aligned text navigation bar, a foundry-themed photographic header, and a theme-aware layout. The latest calculation can be exported as a PDF report containing the selected alloy and process route, calculation mode, batch size, controlled elements, target and base assays, master-alloy assays, process yield/recoveries where applicable, charge quantities, and calculated chemistry. Bug reports can be sent to temporarymail09871234@gmail.com. The audit tab documents the mass-balance equations, defines symbols and units, gives a worked Al–50Si example, independently reconstructs the latest result from its charge masses, and provides links to standards and technical references.
+The application contains four tabs: Charge calculator, Frequently asked questions, Warnings, and Calculation audit. The interface uses a right-aligned text navigation bar, a foundry-themed photographic header, and a theme-aware layout. The latest calculation can be exported as a PDF report containing the selected alloy and process route, calculation mode, batch size, controlled elements, target and base assays, master-alloy assays, process yield/recoveries where applicable, charge quantities, and calculated chemistry. For manual bug reports, contact temporarymail09871234@gmail.com; for professional enquiries and feedback, contact sara.amara2588@gmail.com. The audit tab documents the mass-balance equations, defines symbols and units, gives a worked Al–50Si example, independently reconstructs the latest result from its charge masses, and provides links to standards and technical references.
 
 The current solver requires at least as many master alloys as controlled elements and searches exact square subsets. It may reject a blend if no non-negative, compositionally independent solution is available. A mathematically feasible result is not necessarily a metallurgically suitable treatment.
 
