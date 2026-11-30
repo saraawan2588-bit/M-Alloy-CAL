@@ -265,7 +265,14 @@ class CalculatorPage(QWidget):
             for route in alloy.get("astm_route_candidates", []):
                 self.route_combo.addItem(route)
             self.element_table.setRowCount(0)
-            for symbol, limits in alloy.get("elements", {}).items():
+            grade_elements = alloy.get("elements", {})
+            # Start with the principal alloying elements to avoid forcing users
+            # to solve for trace limits they may only need to monitor.
+            defaults = [symbol for symbol in ("Si", "Mg") if symbol in grade_elements]
+            if not defaults:
+                defaults = list(grade_elements)[:1]
+            for symbol in defaults:
+                limits = grade_elements[symbol]
                 midpoint = (float(limits["min"]) + float(limits["max"])) / 2
                 self._append_element(symbol, midpoint, 0.0, 100.0)
         else:
@@ -364,7 +371,8 @@ class CalculatorPage(QWidget):
         if self.composition_mode.currentIndex() == 0:
             self.grade_notice.setText(
                 f'Registered-grade mode for {alloy["designation"]}: targets for listed elements must remain '
-                "within the starter database limits. These records are transcribed from the Aluminum "
+                "within the starter database limits. Only selected elements are balanced; other grade limits are not checked. "
+                "These records are transcribed from the Aluminum "
                 "Association Pink Sheets and are not independently ASTM-certified."
             )
         else:
@@ -704,6 +712,7 @@ class MainWindow(QMainWindow):
              "Use heat/lot-specific laboratory assays or supplier certificates. Zero is a real entered assay; "
              "blank cells are rejected. All values are wt.% unless otherwise stated."),
             ("Solver limitation",
+             "Only selected controlled elements are balanced; unselected registered-grade elements are not checked. "
              "The current engine searches exact square subsets of the selected master alloys. It requires at "
              "least as many master alloys as controlled elements and may reject feasible underdetermined blends. "
              "It does not optimize cost or recommend metallurgical treatment practice."),
