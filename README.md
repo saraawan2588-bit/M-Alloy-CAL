@@ -42,16 +42,30 @@ If Windows displays a SmartScreen warning, it does not automatically mean the ap
 The project currently has no automatic crash-reporting or telemetry service. Bug reports are sent manually by email.
 
 
-## Current prototype
+## Application architecture and alloy reference libraries
 
-The guided workflow includes a starter set of registered aluminium casting alloy records:
+The repository maintains two application experiences:
+- **Web:** the existing Streamlit application remains at the repository root (`app.py`) so the current Streamlit Cloud deployment path is not disrupted.
+- **Desktop:** the independent PySide6 Windows application is in `desktop/`, with installer/build configuration in `packaging/`. It bundles local alloy data and supports offline calculations.
+
+The desktop alloy database has two separate product-form libraries:
+- **Cast aluminium alloys:** `data/aluminium_cast_alloys.json`, used for the foundry charge workflow.
+- **Wrought aluminium alloys:** `data/aluminium_wrought_alloys.json`, a reference library for common industrial, architectural, transport, cookware and aerospace grades such as 1050, 1100, 3003, 5052, 6061, 6063, 6082, 2024 and 7075.
+
+The alloy browser offers Economy, Standard and Premium relative cost tiers. These are qualitative guidance, not live prices or verified supplier quotations. Wrought-alloy records are reference-only and must not be used as casting charge targets.
+
+The current cast-alloy calculator workflow includes a starter set of registered aluminium casting alloy records:
 - 3xx.x: A356.0, 356.0, 319.0, G356.0
 - 4xx.x: B413.0, 443.0
 - 5xx.x: 527.0, 535.0
 
 The calculator's **addition-element selector contains all 118 chemical elements**, including modifiers and microalloying elements such as Sr, Na, Sb, P, B, Ti, Zr and rare-earth elements. The operator selects the elements to balance, then enters target concentration, base-metal assay and supplier-certified master-alloy assays. This does not mean every element is suitable for aluminium foundry use or is available as a master alloy.
 
-The alloy series follow the Aluminum Association cast-alloy designation system. Twenty-two starter casting grades are currently included, covering selected 2xx.x, 3xx.x, 4xx.x, 5xx.x and 7xx.x alloys. G356.0, 527.0 and 727.0 were added from the January 2025 addendum; additional 2xx.x and 3xx.x grades were transcribed from the August 2025 Pink Sheets. This is **not yet a complete catalogue**; additional 1xx.x / 2xx.x / 3xx.x / 4xx.x / 5xx.x / 7xx.x / 8xx.x / 9xx.x grades still need to be researched and verified.
+The cast-alloy series follow the Aluminum Association designation system. This is a selected starter catalogue, not a complete register of all alloys. Confirm exact composition, casting route, product specification and current edition before production use.
+
+## License
+
+This repository is released under the MIT License. You may use, modify and redistribute the code, including commercially, provided the copyright and license notice are retained. The license does not grant ownership of third-party standards, trademarks, logos or source documents. The public repository therefore permits cloning and reuse; it is not source-code protection.
 
 ## Run locally
 
