@@ -81,6 +81,50 @@ class ActualBlendCalculatorTests(unittest.TestCase):
             )
 
 
+
+    def test_ideal_mode_independent_mass_and_element_balance(self):
+        batch = 12500.0
+        result = calculate_blend(
+            batch, ["Si", "Mg"], {"Si": 7.0, "Mg": 0.35},
+            {"Si": 0.4, "Mg": 0.05},
+            [
+                {"name": "Al-50Si", "composition": {"Si": 50.0, "Mg": 0.0}},
+                {"name": "Al-10Mg", "composition": {"Si": 0.0, "Mg": 10.0}},
+            ],
+        )
+        additions = {item["name"]: item["g"] for item in result["master_alloys"]}
+        self.assertAlmostEqual(result["base_metal_g"] + sum(additions.values()), batch, places=7)
+        for element, target, base, si_master, mg_master in (
+            ("Si", 7.0, 0.4, 50.0, 0.0),
+            ("Mg", 0.35, 0.05, 0.0, 10.0),
+        ):
+            element_mass = (result["base_metal_g"] * base / 100
+                            + additions["Al-50Si"] * si_master / 100
+                            + additions["Al-10Mg"] * mg_master / 100)
+            self.assertAlmostEqual(100 * element_mass / batch, target, places=8)
+
+    def test_actual_mode_independent_retained_element_balance(self):
+        final_g = 10000.0
+        result = calculate_blend_actual(
+            final_g, ["Si"], {"Si": 7.0}, {"Si": 0.5},
+            [{"name": "Al-50Si", "composition": {"Si": 50.0}}],
+            92.0, {"Si": 88.0},
+        )
+        self.assertAlmostEqual(
+            result["base_metal_g"] + sum(x["g"] for x in result["master_alloys"]),
+            result["total_charge_g"], places=7
+        )
+        charged_si = result["base_metal_g"] * 0.005 + result["master_alloys"][0]["g"] * 0.50
+        self.assertAlmostEqual(100 * charged_si * 0.88 / final_g, 7.0, places=8)
+
+    def test_actual_mode_rejects_infinite_recovery(self):
+        with self.assertRaises(CalculationError):
+            calculate_blend_actual(
+                100, ["Si"], {"Si": 7}, {"Si": 0.5},
+                [{"name": "Al-50Si", "composition": {"Si": 50}}],
+                95, {"Si": float("inf")},
+            )
+
     def test_rejects_nan_batch(self):
         with self.assertRaises(CalculationError):
             calculate_blend(float("nan"), ["X"], {"X": 10}, {"X": 0},
