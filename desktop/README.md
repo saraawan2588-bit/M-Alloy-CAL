@@ -19,7 +19,7 @@ Both use the same root-level `calculator.py` engine and local alloy JSON databas
 
 For the current test build, download the [Windows installer artifact from this successful Actions run](https://github.com/saraawan2588-bit/M-Alloy-CAL/actions/runs/46386874054). GitHub downloads a ZIP; extract it and run `M-Alloy-CAL-Setup-0.2.0-x64.exe`. This is temporary (subject to artifact expiry), not a permanent release. Permanent installers will be attached to the [GitHub Releases page](https://github.com/saraawan2588-bit/M-Alloy-CAL/releases). The installer creates a per-user Start Menu entry and offers an optional desktop shortcut.
 
-The installer is currently unsigned. Windows SmartScreen may therefore show an unknown-publisher or reputation warning. The app icon and installer publisher metadata do not substitute for a trusted code-signing certificate. Only download the installer from this repository's Releases page.
+The installer is currently unsigned. Windows SmartScreen may therefore show an unknown-publisher or reputation warning. The app icon and installer publisher metadata do not substitute for a trusted code-signing certificate. For this test build, use only the artifact linked above from this repository's official Actions run. Future permanent installers will be attached to the Releases page.
 
 ## Run from source (Windows 10/11, x64)
 
