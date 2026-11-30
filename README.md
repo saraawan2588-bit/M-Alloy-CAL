@@ -8,10 +8,10 @@ M-Alloy-CAL is intended for students, educators and engineers learning or checki
 
 | Version | How to use it | Access |
 |---|---|---|
-| **Web application** | Run M-Alloy-CAL in your browser; requires an internet connection and the hosted Streamlit service. | **Web URL: to be added after deployment** |
+| **Web application** | Run M-Alloy-CAL in your browser; requires an internet connection and the hosted Streamlit service. | **[Open the M-Alloy-CAL web app](https://m-alloy-cal.streamlit.app/)** |
 | **Windows desktop application** | Download and install the standalone application. Calculations and local reference data work offline. | **[Download the latest Windows installer](https://github.com/saraawan2588-bit/M-Alloy-CAL/releases/latest)** |
 
-> **Web link:** The hosted Streamlit URL will be added here after deployment. The desktop installer is published through GitHub Releases; if no release is available yet, check back after the first Windows release.
+> **Web app:** [https://m-alloy-cal.streamlit.app/](https://m-alloy-cal.streamlit.app/) — use it in your browser. The desktop installer is distributed separately through GitHub Releases; if no release is available yet, the download page may not contain an installer.
 
 ### Windows desktop requirements
 
@@ -72,12 +72,12 @@ python -m unittest discover -s tests -v
 
 ## Units and precision
 
-- Charge masses are displayed in **g**, rounded to 0.01 g for readability.
+- Charge masses are displayed in **g**, rounded to 0.1 g in the main charge sheet. PDF audit tables retain 0.001 g for checking.
 - Composition values are entered in **wt.%**.
 - Low-level elements not present in the selected grade's main chemistry table use four decimal places in input fields.
 - 1 wt.% = 10,000 ppm. Convert ppm to wt.% before entry.
 - The calculation engine retains full floating-point precision internally; displayed rounding does not change the calculation.
-- Always use plant-approved weighing increments and validated process recoveries.
+- The solver retains full floating-point precision internally; display rounding is for readability only and does not change the calculation. Final weighing instructions must follow the actual scale resolution and plant-approved increments.
 
 ## Operator guidance and warnings
 
