@@ -51,6 +51,492 @@
   ],
   "alloys": [
     {
+      "designation": "206.0",
+      "family": "Al-Cu-Mg",
+      "series": "2xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S",
+        "P"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting",
+        "ASTM B108/B108M — Permanent-mold casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 1,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.15
+        },
+        "Cu": {
+          "min": 4.2,
+          "max": 5
+        },
+        "Mn": {
+          "min": 0.2,
+          "max": 0.5
+        },
+        "Mg": {
+          "min": 0.15,
+          "max": 0.35
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Ti": {
+          "min": 0.15,
+          "max": 0.3
+        },
+        "Sn": {
+          "min": 0,
+          "max": 0.05
+        }
+      },
+      "other_elements_each_max": 0.05,
+      "other_elements_total_max": 0.15,
+      "aluminium": "Remainder",
+      "notes": "S&P registration. Verify trace limits and heat-treatment/product requirements."
+    },
+    {
+      "designation": "207.0",
+      "family": "Al-Cu-Mg",
+      "series": "2xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 1,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.08
+        },
+        "Cu": {
+          "min": 4.2,
+          "max": 5
+        },
+        "Mg": {
+          "min": 0.2,
+          "max": 0.33
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.5
+        }
+      },
+      "other_elements_each_max": 0.08,
+      "other_elements_total_max": 0.17,
+      "aluminium": "Remainder",
+      "notes": "Registered for sand casting. Confirm the current specification and all footnotes."
+    },
+    {
+      "designation": "242.0",
+      "family": "Al-Cu-Mg-Ni",
+      "series": "2xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S",
+        "P"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting",
+        "ASTM B108/B108M — Permanent-mold casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 1,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.7
+        },
+        "Fe": {
+          "min": 0,
+          "max": 1
+        },
+        "Cu": {
+          "min": 3.5,
+          "max": 4.5
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Mg": {
+          "min": 1.2,
+          "max": 1.8
+        },
+        "Cr": {
+          "min": 0,
+          "max": 0.25
+        },
+        "Ni": {
+          "min": 1.7,
+          "max": 2.3
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.25
+        }
+      },
+      "other_elements_each_max": 0.05,
+      "other_elements_total_max": 0.15,
+      "aluminium": "Remainder",
+      "notes": "S&P registration. The row contains a broad chemistry envelope; verify current product specification."
+    },
+    {
+      "designation": "295.0",
+      "family": "Al-Cu-Mg",
+      "series": "2xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 2,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 0.7,
+          "max": 1.5
+        },
+        "Fe": {
+          "min": 0,
+          "max": 1
+        },
+        "Cu": {
+          "min": 4,
+          "max": 5
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Mg": {
+          "min": 0,
+          "max": 0.03
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.25
+        }
+      },
+      "other_elements_each_max": 0.05,
+      "other_elements_total_max": 0.15,
+      "aluminium": "Remainder",
+      "notes": "Registered for sand casting. Confirm all footnotes and product requirements."
+    },
+    {
+      "designation": "296.0",
+      "family": "Al-Cu-Mg",
+      "series": "2xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "P"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting",
+        "ASTM B108/B108M — Permanent-mold casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 2,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 2,
+          "max": 3
+        },
+        "Fe": {
+          "min": 0,
+          "max": 1.2
+        },
+        "Cu": {
+          "min": 4,
+          "max": 5
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Mg": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.5
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.25
+        }
+      },
+      "other_elements_each_max": null,
+      "other_elements_total_max": 0.35,
+      "aluminium": "Remainder",
+      "notes": "Registered for permanent-mold casting. Confirm current product specification."
+    },
+    {
+      "designation": "A206.0",
+      "family": "Al-Cu-Mg",
+      "series": "2xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S",
+        "P"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting",
+        "ASTM B108/B108M — Permanent-mold casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 1,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Cu": {
+          "min": 4.2,
+          "max": 5
+        },
+        "Mn": {
+          "min": 0.2,
+          "max": 0.5
+        },
+        "Mg": {
+          "min": 0.15,
+          "max": 0.35
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Ti": {
+          "min": 0.15,
+          "max": 0.3
+        },
+        "Sn": {
+          "min": 0,
+          "max": 0.05
+        }
+      },
+      "other_elements_each_max": 0.05,
+      "other_elements_total_max": 0.15,
+      "aluminium": "Remainder",
+      "notes": "S&P registration. Verify trace limits and heat-treatment/product requirements."
+    },
+    {
+      "designation": "B206.0",
+      "family": "Al-Cu-Mg",
+      "series": "2xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S",
+        "P"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting",
+        "ASTM B108/B108M — Permanent-mold casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 1,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Fe": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Cu": {
+          "min": 4.2,
+          "max": 5
+        },
+        "Mn": {
+          "min": 0.2,
+          "max": 0.5
+        },
+        "Mg": {
+          "min": 0.15,
+          "max": 0.35
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.05
+        },
+        "Zn": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Sn": {
+          "min": 0,
+          "max": 0.05
+        }
+      },
+      "other_elements_each_max": 0.05,
+      "other_elements_total_max": 0.15,
+      "aluminium": "Remainder",
+      "notes": "S&P registration. Verify trace limits and heat-treatment/product requirements."
+    },
+    {
+      "designation": "308.0",
+      "family": "Al-Si-Cu",
+      "series": "3xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S",
+        "P"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting",
+        "ASTM B108/B108M — Permanent-mold casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 2,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 5,
+          "max": 6
+        },
+        "Fe": {
+          "min": 0,
+          "max": 1
+        },
+        "Cu": {
+          "min": 4,
+          "max": 5
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.5
+        },
+        "Mg": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Zn": {
+          "min": 0,
+          "max": 1
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.25
+        }
+      },
+      "other_elements_each_max": null,
+      "other_elements_total_max": 0.5,
+      "aluminium": "Remainder",
+      "notes": "S&P registration. Confirm all footnotes and applicable casting specification."
+    },
+    {
+      "designation": "318.0",
+      "family": "Al-Si-Cu-Mg",
+      "series": "3xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S",
+        "P"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting",
+        "ASTM B108/B108M — Permanent-mold casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 2,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 5.5,
+          "max": 6.5
+        },
+        "Fe": {
+          "min": 0,
+          "max": 1
+        },
+        "Cu": {
+          "min": 3,
+          "max": 4
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.5
+        },
+        "Mg": {
+          "min": 0.1,
+          "max": 0.6
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Zn": {
+          "min": 0,
+          "max": 1
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.25
+        }
+      },
+      "other_elements_each_max": null,
+      "other_elements_total_max": 0.5,
+      "aluminium": "Remainder",
+      "notes": "S&P registration. Confirm all footnotes and applicable casting specification."
+    },
+    {
       "designation": "319.0",
       "family": "Al-Si-Cu",
       "product_form": "Casting",
@@ -106,6 +592,118 @@
       "series": "3xx.x"
     },
     {
+      "designation": "320.0",
+      "family": "Al-Si-Cu-Mg",
+      "series": "3xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S",
+        "P"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting",
+        "ASTM B108/B108M — Permanent-mold casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 2,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 5,
+          "max": 8
+        },
+        "Fe": {
+          "min": 0,
+          "max": 1.2
+        },
+        "Cu": {
+          "min": 2,
+          "max": 4
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.8
+        },
+        "Mg": {
+          "min": 0.05,
+          "max": 0.6
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Zn": {
+          "min": 0,
+          "max": 3
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.25
+        }
+      },
+      "other_elements_each_max": null,
+      "other_elements_total_max": 0.5,
+      "aluminium": "Remainder",
+      "notes": "S&P registration. Confirm all footnotes and applicable casting specification."
+    },
+    {
+      "designation": "328.0",
+      "family": "Al-Si-Cu-Mg",
+      "series": "3xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 2,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 7.5,
+          "max": 8.5
+        },
+        "Fe": {
+          "min": 0,
+          "max": 1
+        },
+        "Cu": {
+          "min": 1,
+          "max": 2
+        },
+        "Mn": {
+          "min": 0.2,
+          "max": 0.6
+        },
+        "Mg": {
+          "min": 0.2,
+          "max": 0.6
+        },
+        "Cr": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.25
+        },
+        "Zn": {
+          "min": 0,
+          "max": 1.5
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.25
+        }
+      },
+      "other_elements_each_max": null,
+      "other_elements_total_max": 0.5,
+      "aluminium": "Remainder",
+      "notes": "Registered for sand casting. Confirm all footnotes and applicable casting specification."
+    },
+    {
       "designation": "356.0",
       "family": "Al-Si-Mg",
       "product_form": "Casting",
@@ -157,6 +755,61 @@
       "series": "3xx.x"
     },
     {
+      "designation": "A319.0",
+      "family": "Al-Si-Cu",
+      "series": "3xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S",
+        "P"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting",
+        "ASTM B108/B108M — Permanent-mold casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 2,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 5.5,
+          "max": 6.5
+        },
+        "Fe": {
+          "min": 0,
+          "max": 1
+        },
+        "Cu": {
+          "min": 3,
+          "max": 4
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.5
+        },
+        "Mg": {
+          "min": 0,
+          "max": 0.1
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.35
+        },
+        "Zn": {
+          "min": 0,
+          "max": 3
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.25
+        }
+      },
+      "other_elements_each_max": null,
+      "other_elements_total_max": 0.5,
+      "aluminium": "Remainder",
+      "notes": "S&P registration. Confirm all footnotes and applicable casting specification."
+    },
+    {
       "designation": "A356.0",
       "family": "Al-Si-Mg",
       "product_form": "Casting",
@@ -206,6 +859,61 @@
       "aluminium": "Remainder",
       "notes": "S&P indicates sand and permanent-mold casting in the source table. Minor/trace elements and footnotes must be checked against the source before release.",
       "series": "3xx.x"
+    },
+    {
+      "designation": "B319.0",
+      "family": "Al-Si-Cu-Mg",
+      "series": "3xx.x",
+      "product_form": "Casting",
+      "registered_product_codes": [
+        "S",
+        "P"
+      ],
+      "astm_route_candidates": [
+        "ASTM B26/B26M — Sand casting",
+        "ASTM B108/B108M — Permanent-mold casting"
+      ],
+      "chemistry_source": "AA_PINK_2025",
+      "chemistry_source_page": 2,
+      "chemistry_status": "Transcribed from The Aluminum Association Pink Sheets (August 2025); verify full footnotes and applicable ASTM/customer specification",
+      "elements": {
+        "Si": {
+          "min": 5.5,
+          "max": 6.5
+        },
+        "Fe": {
+          "min": 0,
+          "max": 1.2
+        },
+        "Cu": {
+          "min": 3,
+          "max": 4
+        },
+        "Mn": {
+          "min": 0,
+          "max": 0.8
+        },
+        "Mg": {
+          "min": 0.1,
+          "max": 0.5
+        },
+        "Ni": {
+          "min": 0,
+          "max": 0.5
+        },
+        "Zn": {
+          "min": 0,
+          "max": 1
+        },
+        "Ti": {
+          "min": 0,
+          "max": 0.25
+        }
+      },
+      "other_elements_each_max": null,
+      "other_elements_total_max": 0.5,
+      "aluminium": "Remainder",
+      "notes": "S&P registration. Confirm all footnotes and applicable casting specification."
     },
     {
       "designation": "G356.0",
