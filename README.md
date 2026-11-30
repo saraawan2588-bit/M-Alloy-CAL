@@ -9,9 +9,9 @@ M-Alloy-CAL is intended for students, educators and engineers learning or checki
 | Version | How to use it | Access |
 |---|---|---|
 | **Web application** | Run M-Alloy-CAL in your browser; requires an internet connection and the hosted Streamlit service. | **[Open the M-Alloy-CAL web app](https://m-alloy-cal.streamlit.app/)** |
-| **Windows desktop application** | Download and install the standalone application. Calculations and local reference data work offline. | **[Download the Windows installer (current build)](https://github.com/saraawan2588-bit/M-Alloy-CAL/actions/runs/46386874054/artifacts/15360809454)** |
+| **Windows desktop application** | Download and install the standalone application. Calculations and local reference data work offline. | **[Download the latest Windows installer](https://github.com/saraawan2588-bit/M-Alloy-CAL/releases/latest)** |
 
-> **Web app:** [https://m-alloy-cal.streamlit.app/](https://m-alloy-cal.streamlit.app/) — use it in your browser. The installer link above is the current successful Actions build artifact (a ZIP containing the setup `.exe`), not a permanent release. [View its build and both artifacts](https://github.com/saraawan2588-bit/M-Alloy-CAL/actions/runs/46386874054). Published installers will appear on the [GitHub Releases page](https://github.com/saraawan2588-bit/M-Alloy-CAL/releases).
+> **Web app:** [https://m-alloy-cal.streamlit.app/](https://m-alloy-cal.streamlit.app/) — use it in your browser. The Windows installer is published on the [GitHub Releases page](https://github.com/saraawan2588-bit/M-Alloy-CAL/releases/latest). Download the `.exe` installer from the latest release; it is the recommended option for most Windows users.
 
 ### Windows desktop requirements
 
