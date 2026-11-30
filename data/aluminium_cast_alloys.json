@@ -1,6 +1,6 @@
 {
   "database_title": "M-Alloy-CAL Aluminium Casting Alloy Starter Database",
-  "database_version": "0.2.0",
+  "database_version": "0.2.2",
   "status": "starter_reference_data_not_yet_certified_against_current_astm_text",
   "composition_unit": "wt.%",
   "data_sources": [
@@ -107,7 +107,10 @@
       "other_elements_each_max": 0.05,
       "other_elements_total_max": 0.15,
       "aluminium": "Remainder",
-      "notes": "S&P registration. Verify trace limits and heat-treatment/product requirements."
+      "notes": "S&P registration. Verify trace limits and heat-treatment/product requirements.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Premium",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "207.0",
@@ -148,7 +151,10 @@
       "other_elements_each_max": 0.08,
       "other_elements_total_max": 0.17,
       "aluminium": "Remainder",
-      "notes": "Registered for sand casting. Confirm the current specification and all footnotes."
+      "notes": "Registered for sand casting. Confirm the current specification and all footnotes.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Premium",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "242.0",
@@ -207,7 +213,10 @@
       "other_elements_each_max": 0.05,
       "other_elements_total_max": 0.15,
       "aluminium": "Remainder",
-      "notes": "S&P registration. The row contains a broad chemistry envelope; verify current product specification."
+      "notes": "S&P registration. The row contains a broad chemistry envelope; verify current product specification.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Premium",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "295.0",
@@ -256,7 +265,10 @@
       "other_elements_each_max": 0.05,
       "other_elements_total_max": 0.15,
       "aluminium": "Remainder",
-      "notes": "Registered for sand casting. Confirm all footnotes and product requirements."
+      "notes": "Registered for sand casting. Confirm all footnotes and product requirements.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "296.0",
@@ -309,7 +321,10 @@
       "other_elements_each_max": null,
       "other_elements_total_max": 0.35,
       "aluminium": "Remainder",
-      "notes": "Registered for permanent-mold casting. Confirm current product specification."
+      "notes": "Registered for permanent-mold casting. Confirm current product specification.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "A206.0",
@@ -368,7 +383,10 @@
       "other_elements_each_max": 0.05,
       "other_elements_total_max": 0.15,
       "aluminium": "Remainder",
-      "notes": "S&P registration. Verify trace limits and heat-treatment/product requirements."
+      "notes": "S&P registration. Verify trace limits and heat-treatment/product requirements.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "B206.0",
@@ -427,7 +445,10 @@
       "other_elements_each_max": 0.05,
       "other_elements_total_max": 0.15,
       "aluminium": "Remainder",
-      "notes": "S&P registration. Verify trace limits and heat-treatment/product requirements."
+      "notes": "S&P registration. Verify trace limits and heat-treatment/product requirements.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "308.0",
@@ -478,7 +499,10 @@
       "other_elements_each_max": null,
       "other_elements_total_max": 0.5,
       "aluminium": "Remainder",
-      "notes": "S&P registration. Confirm all footnotes and applicable casting specification."
+      "notes": "S&P registration. Confirm all footnotes and applicable casting specification.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "318.0",
@@ -533,7 +557,10 @@
       "other_elements_each_max": null,
       "other_elements_total_max": 0.5,
       "aluminium": "Remainder",
-      "notes": "S&P registration. Confirm all footnotes and applicable casting specification."
+      "notes": "S&P registration. Confirm all footnotes and applicable casting specification.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "319.0",
@@ -588,7 +615,10 @@
       "other_elements_total_max": 0.5,
       "aluminium": "Remainder",
       "notes": "The source table lists S&P. Confirm all footnotes and current product specification requirements.",
-      "series": "3xx.x"
+      "series": "3xx.x",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "320.0",
@@ -643,7 +673,10 @@
       "other_elements_each_max": null,
       "other_elements_total_max": 0.5,
       "aluminium": "Remainder",
-      "notes": "S&P registration. Confirm all footnotes and applicable casting specification."
+      "notes": "S&P registration. Confirm all footnotes and applicable casting specification.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "328.0",
@@ -700,7 +733,10 @@
       "other_elements_each_max": null,
       "other_elements_total_max": 0.5,
       "aluminium": "Remainder",
-      "notes": "Registered for sand casting. Confirm all footnotes and applicable casting specification."
+      "notes": "Registered for sand casting. Confirm all footnotes and applicable casting specification.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "356.0",
@@ -751,7 +787,10 @@
       "other_elements_total_max": 0.15,
       "aluminium": "Remainder",
       "notes": "The source includes a footnote relating Mn to Fe when Fe exceeds 0.45%; check that condition before use.",
-      "series": "3xx.x"
+      "series": "3xx.x",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "A319.0",
@@ -806,7 +845,10 @@
       "other_elements_each_max": null,
       "other_elements_total_max": 0.5,
       "aluminium": "Remainder",
-      "notes": "S&P registration. Confirm all footnotes and applicable casting specification."
+      "notes": "S&P registration. Confirm all footnotes and applicable casting specification.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "A356.0",
@@ -857,7 +899,10 @@
       "other_elements_total_max": 0.15,
       "aluminium": "Remainder",
       "notes": "S&P indicates sand and permanent-mold casting in the source table. Minor/trace elements and footnotes must be checked against the source before release.",
-      "series": "3xx.x"
+      "series": "3xx.x",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "B319.0",
@@ -912,7 +957,10 @@
       "other_elements_each_max": null,
       "other_elements_total_max": 0.5,
       "aluminium": "Remainder",
-      "notes": "S&P registration. Confirm all footnotes and applicable casting specification."
+      "notes": "S&P registration. Confirm all footnotes and applicable casting specification.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "G356.0",
@@ -961,7 +1009,10 @@
       "other_elements_each_max": 0.05,
       "other_elements_total_max": 0.15,
       "aluminium": "Remainder",
-      "notes": "AA January 2025 addendum. Confirm all registration footnotes and whether this grade is suitable for the intended casting route."
+      "notes": "AA January 2025 addendum. Confirm all registration footnotes and whether this grade is suitable for the intended casting route.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "443.0",
@@ -1016,7 +1067,10 @@
       "other_elements_each_max": null,
       "other_elements_total_max": 0.35,
       "aluminium": "Remainder",
-      "notes": "The AA row uses maximum limits for the listed alloying/impurity elements. Check the complete table and footnotes for all unlisted elements."
+      "notes": "The AA row uses maximum limits for the listed alloying/impurity elements. Check the complete table and footnotes for all unlisted elements.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Economy",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "B413.0",
@@ -1071,7 +1125,10 @@
       "other_elements_each_max": 0.05,
       "other_elements_total_max": 0.2,
       "aluminium": "Remainder",
-      "notes": "AA Pink Sheets table lists S&P. Confirm full trace-element notes and the applicable ASTM edition before use."
+      "notes": "AA Pink Sheets table lists S&P. Confirm full trace-element notes and the applicable ASTM edition before use.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "527.0",
@@ -1096,7 +1153,10 @@
       "other_elements_each_max": 0.1,
       "other_elements_total_max": 0.5,
       "aluminium": "Remainder",
-      "notes": "AA January 2025 addendum explicitly lists Ce 7.2–8.8 wt.%. Do not confuse Ce with Cr; this is a high-magnesium, cerium-bearing alloy."
+      "notes": "AA January 2025 addendum explicitly lists Ce 7.2–8.8 wt.%. Do not confuse Ce with Cr; this is a high-magnesium, cerium-bearing alloy.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "535.0",
@@ -1149,7 +1209,10 @@
       "other_elements_each_max": 0.05,
       "other_elements_total_max": 0.15,
       "aluminium": "Remainder",
-      "notes": "Boron is shown with a 0.005 wt.% maximum. The source row includes Be and a boron note; verify all trace-element and footnote conditions before use."
+      "notes": "Boron is shown with a 0.005 wt.% maximum. The source row includes Be and a boron note; verify all trace-element and footnote conditions before use.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     },
     {
       "designation": "727.0",
@@ -1186,7 +1249,10 @@
       "other_elements_each_max": 0.1,
       "other_elements_total_max": 0.5,
       "aluminium": "Remainder",
-      "notes": "AA January 2025 addendum explicitly lists Ce 3.5–4.0 wt.%. Check registration footnotes and current applicable product specification."
+      "notes": "AA January 2025 addendum explicitly lists Ce 3.5–4.0 wt.%. Check registration footnotes and current applicable product specification.",
+      "product_category": "Cast aluminium alloy",
+      "cost_tier": "Standard",
+      "cost_basis": "Qualitative relative raw-material tier only; not a live Pakistani market quotation."
     }
   ],
   "series_reference": {
@@ -1199,5 +1265,8 @@
     "7xx.x": "Zinc",
     "8xx.x": "Tin",
     "9xx.x": "Other elements"
-  }
+  },
+  "categories": [
+    "Cast aluminium alloys"
+  ]
 }
