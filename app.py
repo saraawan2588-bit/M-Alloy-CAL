@@ -97,8 +97,8 @@ def build_pdf_report(saved):
     for element in elements:
         recovery = saved.get("element_recovery_pct", {}).get(element)
         chemistry.append([
-            element, f'{saved["target"][element]:.6f}',
-            f'{saved["base"].get(element, 0):.6f}',
+            element, f'{saved["target"][element]:.4f}',
+            f'{saved["base"].get(element, 0):.4f}',
             f'{recovery:.4f}' if recovery is not None else "—",
         ])
     story.append(_report_table(chemistry, [30*mm, 48*mm, 48*mm, 44*mm]))
@@ -106,7 +106,7 @@ def build_pdf_report(saved):
     assay = [["Material", "Element", "Assay (wt.%)"]]
     for material in saved["master_alloys"]:
         for element in elements:
-            assay.append([material["name"], element, f'{material["composition"].get(element, 0):.6f}'])
+            assay.append([material["name"], element, f'{material["composition"].get(element, 0):.4f}'])
     story.append(_report_table(assay))
     story += [Spacer(1, 3*mm), Paragraph("4. Calculated charge sheet", styles["Heading2"])]
     charges = [["Material", "Charge (g)"], ["Base metal / returns", f'{result["base_metal_g"]:.3f}']]
@@ -120,7 +120,7 @@ def build_pdf_report(saved):
     for element in elements:
         value = result["achieved_wt_pct"][element]
         target_value = saved["target"][element]
-        final_rows.append([element, f"{target_value:.6f}", f"{value:.6f}", f"{value-target_value:+.6f}"])
+        final_rows.append([element, f"{target_value:.4f}", f"{value:.4f}", f"{value-target_value:+.4f}"])
     story.append(_report_table(final_rows))
     story += [
         Spacer(1, 4*mm), Paragraph("Important limitations", styles["Heading2"]),
